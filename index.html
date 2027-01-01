@@ -41,7 +41,8 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .how-abd{grid-area:abd;position:relative;min-height:0;margin:-3rem -1rem 0 -5vw;container-type:size}
 .how-abd canvas{position:absolute;left:50%;bottom:0;width:min(100cqw,150cqh);aspect-ratio:3/2;transform:translateX(-50%)}
 .how-abd canvas,.panel>img{-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000),linear-gradient(#0000,#000 14% 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000),linear-gradient(#0000,#000 14% 90%,#0000);mask-composite:intersect}
-.how-mon{grid-area:mon;position:relative;align-self:start;padding:10px 10px 26px;border-radius:14px;background:linear-gradient(#22292a,#0c1011 30%);box-shadow:0 0 0 1px #2f3a3b,0 24px 60px rgba(0,0,0,.55),0 0 calc(var(--lit,0)*70px) rgba(214,120,60,.22)}
+.how-mon{grid-area:mon;position:relative;align-self:start;padding:10px 10px 26px;border-radius:14px;background:linear-gradient(#22292a,#0c1011 30%);box-shadow:0 0 0 1px #2f3a3b,0 24px 60px rgba(0,0,0,.55)}
+.how-mon::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 70px rgba(214,120,60,.22);opacity:var(--lit,0);will-change:opacity;pointer-events:none}
 .how-mon div,.how-mon canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;overflow:hidden}
 .how-mon div{position:relative;background:#020606}.how-mon p{position:absolute;inset:0;display:grid;place-content:center;color:#7f9694;font-size:.9rem;opacity:calc(1 - var(--lit,0))}.how-mon canvas{opacity:var(--lit,0);clip-path:circle(54.5% at 50% 50%)}
 .how-mon span{position:absolute;left:14px;right:14px;bottom:4px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:700;color:#93a7a5}
@@ -339,7 +340,7 @@ if(still){
 }else{
   const pics={a:[],m:[]}, ctx={a:$('.how-abd canvas').getContext('2d'),m:$('.how-mon canvas').getContext('2d')}, shown={}, bars=document.querySelectorAll('.bars i'), caps=document.querySelectorAll('.steps li');
   let now=-1, running;
-  function load(k,i){return new Promise(ok=>{const im=new Image();im.onload=()=>{pics[k][i]=im;ok();if(now<0||Math.abs(i-now)<9){shown[k]=-1;wake(1)}};im.onerror=ok;im.src=src(k,i)})}
+  function load(k,i){return new Promise(ok=>{const im=new Image();im.onload=async()=>{try{await im.decode()}catch{}pics[k][i]=im;ok();if(now<0||Math.abs(i-now)<9){shown[k]=-1;wake(1)}};im.onerror=ok;im.src=src(k,i)})}
   // coarse frames first, then the ones in between, six at a time
   async function loadAll(){const q=[];for(const n of [8,4,2,1])for(let i=0;i<N;i++)if(i%n==0&&!(n<8&&i%(n*2)==0)){q.push(['a',i]);if(i>=cam0&&i<=cam1)q.push(['m',i])}q.push(['a',N-1]);await Promise.all([...Array(6)].map(async()=>{while(q.length)await load(...q.shift())}))}
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loadAll()}},{rootMargin:'70% 0px'}).observe(how);

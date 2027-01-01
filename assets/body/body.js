@@ -195,23 +195,27 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P),k=normalize(mix(vec3(-3.,5.,4
  float f=smoothstep(.55,.1,A)*(1.-hi)*(1.-keep);q=mix(q,vec3(dot(q,vec3(.3,.5,.2)))*vec3(.45,1.1,1.1)+pow(1.-nv,2.)*vec3(.05,.2,.2),f);
  float a=A;if(hi>.5&&A<.9)a=mix(A*.8,1.,pow(1.-nv,1.8)*.62); // see-through organ keeps a firm outline
  o=vec4(tone(q)*a,a);}`;
-let U={},parts=[],prog;
-function setup(buf){
+let U={},parts=[],prog,turn=0,loading;
+/* Works in short slices, so the page keeps scrolling while the body is prepared. */
+async function setup(buf,mine){
+  let t0=performance.now();const rest=async()=>{if(performance.now()-t0>7){await new Promise(r=>setTimeout(r));if(mine!=turn)throw 0;t0=performance.now()}};
   const g=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'default'});if(!g)return false;
-  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)&&!g.isContextLost())throw g.getShaderInfoLog(x);return x};
-  prog=g.createProgram();g.attachShader(prog,sh(g.VERTEX_SHADER,VS));g.attachShader(prog,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(prog);g.useProgram(prog);
-  for(const n of ['M','lo','sc','bulge','lump','back','eye','col','spot','A','hi','skin','sore','glow','keep','here','solid','mark','pit'])U[n]=g.getUniformLocation(prog,n);
+  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);return x};
+  prog=g.createProgram();g.attachShader(prog,sh(g.VERTEX_SHADER,VS));g.attachShader(prog,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(prog);const side=g.getExtension('KHR_parallel_shader_compile'); // the graphics chip prepares this while the shapes unpack
   const b=new Uint8Array(buf), len=new DataView(buf).getUint32(0,true), head=JSON.parse(new TextDecoder().decode(b.subarray(4,4+len)));let o=4+len;
   const d16=n=>{const r=new Uint16Array(n);let v=0;for(let i=0;i<n;i++){const z=b[o+i]|b[o+n+i]<<8;v+=z>>>1^-(z&1);r[i]=v}o+=2*n;return r}, d8=n=>{const r=new Int8Array(n);let v=0;for(let i=0;i<n;i++){v=v+b[o+i]&255;r[i]=v}o+=n;return r};
   const raw=n=>{const r=new Int32Array(n);for(let i=0;i<n;i++){const z=b[o+i]|b[o+n+i]<<8;r[i]=z>>>1^-(z&1)}o+=2*n;return r};
-  for(const m of head){const p=[d16(m.n),d16(m.n),d16(m.n)], l=[d8(m.n),d8(m.n)], f=[...Array(4)].map(()=>raw(m.t/4)), ix=new Uint16Array(m.t*1.5), nx=new Float32Array(m.n*3), v=new ArrayBuffer(m.n*12), v16=new Uint16Array(v), v8=new Uint8Array(v);
+  for(const m of head){const p=[],l=[],f=[];for(let i=0;i<3;i++){p.push(d16(m.n));await rest()}for(let i=0;i<2;i++)l.push(d8(m.n));for(let i=0;i<4;i++){f.push(raw(m.t/4));await rest()}const ix=new Uint16Array(m.t*1.5), nx=new Float32Array(m.n*3), v=new ArrayBuffer(m.n*12), v16=new Uint16Array(v), v8=new Uint8Array(v);
     // faces to triangles, and smooth normals from the faces
-    let pr=0;for(let i=0,o=0;i<m.t/4;i++){const c=[0,0,0,0];for(let a=0;a<4;a++)pr=c[a]=pr+f[a][i];pr=c[0];ix.set([c[0],c[1],c[2],c[0],c[2],c[3]],o);o+=6;
+    let pr=0;for(let i=0,o=0;i<m.t/4;i++){if(!(i&1023))await rest();const c=[0,0,0,0];for(let a=0;a<4;a++)pr=c[a]=pr+f[a][i];pr=c[0];ix.set([c[0],c[1],c[2],c[0],c[2],c[3]],o);o+=6;
       const e=a=>[0,1,2].map(j=>(p[j][c[a+2]]-p[j][c[a]])*m.s[j]),x=e(0),y=e(1),w=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];for(const k of c)for(let j=0;j<3;j++)nx[k*3+j]+=w[j]}
-    for(let i=0;i<m.n;i++){const h=127/(Math.hypot(nx[i*3],nx[i*3+1],nx[i*3+2])||1);for(let a=0;a<3;a++){v16[i*6+a]=p[a][i];v8[i*12+6+a]=nx[i*3+a]*h}v8[i*12+9]=l[0][i];v8[i*12+10]=l[1][i]}
+    for(let i=0;i<m.n;i++){if(!(i&2047))await rest();const h=127/(Math.hypot(nx[i*3],nx[i*3+1],nx[i*3+2])||1);for(let a=0;a<3;a++){v16[i*6+a]=p[a][i];v8[i*12+6+a]=nx[i*3+a]*h}v8[i*12+9]=l[0][i];v8[i*12+10]=l[1][i]}
     const va=g.createVertexArray();g.bindVertexArray(va);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,v,g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.UNSIGNED_SHORT,false,12,0);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,3,g.BYTE,false,12,6);g.enableVertexAttribArray(2);g.vertexAttribPointer(2,2,g.UNSIGNED_BYTE,false,12,9);
     parts[m.k]={va,t:m.t*1.5,lo:m.lo,s:m.s,c:m.lo.map((x,i)=>x+m.s[i]*1023)}}
+  while(side&&!g.isContextLost()&&!g.getProgramParameter(prog,side.COMPLETION_STATUS_KHR)){await new Promise(r=>setTimeout(r,8));if(mine!=turn)throw 0}
+  if(!g.getProgramParameter(prog,g.LINK_STATUS)&&!g.isContextLost())throw g.getProgramInfoLog(prog);g.useProgram(prog);
+  for(const n of ['M','lo','sc','bulge','lump','back','eye','col','spot','A','hi','skin','sore','glow','keep','here','solid','mark','pit'])U[n]=g.getUniformLocation(prog,n);
   g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.CULL_FACE);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);gl=g;return true;
 }
 function render(c=cur,w=canvas.width,h=canvas.height){
@@ -233,7 +237,7 @@ function size(){W=root.clientWidth;H=root.clientHeight;const q=Math.min(devicePi
 /* ---------- loading ---------- */
 let wanted=null,started=false;
 function parse(s){const o={};let c;for(const raw of s.split(/\r?\n/)){const l=raw.trim(),h=l.match(/^\[(\w+)\]$/);if(h){c=o[h[1]]={signs:[]};continue}if(!c||!l)continue;if(l.startsWith('- '))c.signs.push(l.slice(2));else{const i=l.indexOf(':');if(i>0)c[l.slice(0,i)]=l.slice(i+1).trim()}}return o}
-async function start(){if(started)return;started=true;const shapes=load();
+async function start(){if(started)return;started=true;const shapes=loading||=load();
   try{const r=await fetch(base+'../conditions.txt');if(!r.ok)throw r.status;const t=parse(await r.text());for(const b of tabs.children)if(t[b.dataset.c])b.textContent=t[b.dataset.c].Button;
     if(wanted)await Promise.race([shapes,new Promise(r=>setTimeout(r,1500))]);texts=t} // a direct link waits a moment for the body
  catch{started=false;return}
@@ -242,8 +246,8 @@ async function start(){if(started)return;started=true;const shapes=load();
 async function load(){
   if(gl)return;try{const r=await fetch(base+'body.bin.gz');if(!r.ok||!window.DecompressionStream)throw 0;
     const z=await r.arrayBuffer(), m=new Uint8Array(z,0,2), buf=m[0]==31&&m[1]==139?await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():z; // some servers unpack it themselves
-    const go=()=>{parts=[];if(setup(buf)){camera();render();root.classList.add('live');if(open){place();locator()}wake()}};go();
-    canvas.addEventListener('webglcontextlost',e=>e.preventDefault());canvas.addEventListener('webglcontextrestored',go)}catch{} // without 3D the still picture, dots and cards keep working
+    const go=async()=>{gl=null;parts=[];if(await setup(buf,++turn)){camera();render();root.classList.add('live');if(open){place();locator()}wake()}};await go();
+    canvas.addEventListener('webglcontextlost',e=>e.preventDefault());canvas.addEventListener('webglcontextrestored',()=>go().catch(()=>{}))}catch{} // without 3D the still picture, dots and cards keep working
 }
 DOTS.forEach(d=>{const b=d.el=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label',d.name);b.innerHTML='<i></i>';const s=document.createElement('span');s.textContent=d.name;b.append(s);box.append(b);
   if(d.fan){d.leg=document.createElementNS('http://www.w3.org/2000/svg','path');d.leg.setAttribute('class','leg');svg.prepend(d.leg)}});
