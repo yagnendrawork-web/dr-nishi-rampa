@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blog | Dr. Nishi Rampa</title>
+<meta name="description" content="Plain-language articles on gallstones, appendicitis, hernia, and piles, fissure and fistula.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<style>
+/* colours, type, header, buttons and footer match index.html */
+:root{--deep:#0B3B3C;--teal:#0F7C7B;--mint:#CFE8E2;--paper:#F7F5F1;--ink:#14201F;--night:#061718;--amber:#e0a23b;--h:'Fraunces',Georgia,serif;--ease:cubic-bezier(.6,0,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.7 'Manrope',system-ui,sans-serif;background:var(--night);color:var(--ink)}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.1;color:var(--deep);text-wrap:balance}
+img,canvas{display:block;max-width:100%}a{color:#0b615f}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}h1:focus{outline:0}
+header{position:fixed;inset:14px 4vw auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:10px 12px;border-radius:99px;background:linear-gradient(90deg,#f7f5f1 5%,#c0e2da 45%,#cfe8e2 70%,#f7f5f1);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;border-radius:99px}.brand b{font-family:var(--h);font-weight:500;font-size:1.15rem;color:var(--deep)}
+#nav{display:flex;gap:1.6rem}#nav a{color:var(--ink);text-decoration:none;font-size:.95rem}#nav [aria-current]{font-weight:700;color:var(--deep)}
+.menu{display:none;margin-left:auto;margin-right:-.4rem;border:0;background:none;cursor:pointer;font:700 .95rem 'Manrope',system-ui,sans-serif;color:var(--deep);padding:.85rem .6rem}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 .95rem 'Manrope',system-ui,sans-serif;padding:.85rem 1.5rem;border-radius:99px;background:var(--teal);color:#fff;text-decoration:none;transition:transform .35s cubic-bezier(.3,2,.5,1),background .25s,color .25s}
+.btn:active{transform:scale(.93)}
+.tag{font-size:.85rem;color:#8fd0c6;font-weight:700}
+.bar{position:fixed;inset:0 0 auto;height:4px;z-index:30;background:var(--amber);transform:scaleX(var(--read,0));transform-origin:0 0}
+
+/* the list: four doors. The one you approach opens */
+#all{width:88vw;max-width:1360px;margin:auto;padding:clamp(7rem,15svh,9rem) 0 3rem}
+.top{display:flex;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:1.8rem}.top h1{color:#fff;font-size:clamp(2.6rem,5.4vw,4.6rem);white-space:nowrap}.top p{max-width:25em;color:#cfe3df;padding-bottom:.4rem}
+.doors{container-type:inline-size}
+.door{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:28px;background:#0a2627;color:#e4f2ef;text-decoration:none;transition:flex-grow .8s var(--ease),background .6s}
+.door.on{flex-grow:3.4;background:#0d3738}
+.door>img,.door>canvas{position:absolute;left:50%;top:var(--up,-8%);height:76%;width:auto;aspect-ratio:3/2;max-width:none;transform:translateX(-50%) scale(.92);mix-blend-mode:lighten;opacity:.5;-webkit-mask:radial-gradient(closest-side,#000 55%,#0000);mask:radial-gradient(closest-side,#000 55%,#0000);transition:opacity .6s,transform .8s var(--ease)}
+.on>img,.on>canvas{opacity:1;transform:translateX(-50%) scale(1.06)}
+.door[href="#gallstones"]{--up:-20%}.door[href="#appendicitis"]{--up:-14%}.door[href="#hernia"]{--up:-10%}
+.name{position:absolute;left:1.4rem;right:1rem;bottom:1.4rem;font:400 clamp(1.1rem,2.05cqi,1.45rem)/1.15 var(--h);color:#fff;transition:opacity .3s .3s}.on .name{opacity:0;transition-delay:0s}
+.in{position:absolute;left:0;bottom:0;width:calc((100cqi - 36px)*.531);padding:5rem 2rem 1.9rem;background:linear-gradient(#0d373800,#0d3738e6 30%,#0d3738);opacity:0;transition:opacity .25s}.on .in{opacity:1;transition:opacity .5s .35s}
+.in h2{color:#fff;font-size:clamp(1.7rem,2.7vw,2.5rem);max-width:15em}.in>p{margin:.5rem 0 .7rem;color:#cfe3df;max-width:32em}
+.in ul{list-style:none;margin-bottom:1.1rem;font-size:.95rem;line-height:1.75}.in li{padding-left:1.15rem;position:relative}.in li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.door:hover .btn,.next:hover .btn{background:#fff;color:var(--deep)}
+.count{display:none;text-align:center;color:#cfe3df;margin-top:.9rem;font-size:.95rem}#all>.tag{margin-top:1.1rem}
+
+.chips{display:none}
+@media(min-width:1001px){.lane{display:flex;gap:12px;height:clamp(350px,54svh,460px)}.lane+.lane{margin-top:12px}
+.in{width:calc((100cqi - 24px)*.6296);height:100%;padding:1.8rem 2rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:linear-gradient(90deg,#0d3738 34%,#0d3738b3 52%,#0d373800 74%)}.in>*{max-width:min(21rem,48cqi)}.in h2{font-size:clamp(1.6rem,2.3vw,2.15rem)}
+.door>img,.door>canvas{top:0;height:82%}.door.on>img,.door.on>canvas{top:0;left:73%;height:100%;transform:translateX(-50%)}}
+
+/* one article: a dark cover, and a sheet of paper that slides over it */
+.post{display:none;position:relative;background:var(--night)}html:not(.js) .post:target,.post.open{display:block}html:not(.js) main:has(.post:target) #all,#all.shut{display:none}
+.post.iris{position:fixed;inset:0;z-index:10;overflow:hidden}
+.hero{position:sticky;top:0;height:92svh;min-height:540px;overflow:hidden;color:#e4f2ef;background:radial-gradient(70% 80% at 68% 45%,#0f4142,var(--night))}
+.hero>img,.hero>canvas{position:absolute;right:-6vw;top:50%;height:min(104%,68vw);width:auto;aspect-ratio:3/2;max-width:none;transform:translateY(-48%) scale(calc(1 + var(--in,0)*.12));mix-blend-mode:lighten;-webkit-mask:radial-gradient(closest-side,#000 60%,#0000);mask:radial-gradient(closest-side,#000 60%,#0000)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061718d9,#06171800 58%);pointer-events:none}
+.hero-in{position:absolute;z-index:1;left:6vw;bottom:clamp(3.4rem,11svh,7rem);width:min(40rem,45vw)}
+.back{display:inline-block;color:#cfe8e2;font-weight:700;font-size:.95rem;padding:.5rem 0;margin-bottom:.8rem}
+.hero h1{color:#fff;font-size:clamp(2.5rem,min(5.4vw,9svh),4.8rem);line-height:1.04}.lead{font-size:1.15rem;line-height:1.6;margin:1.1rem 0 1.4rem;max-width:31em}
+.row{display:flex;align-items:center;gap:1.1rem;margin-bottom:1rem}
+.sheet{position:relative;z-index:1;background:var(--paper);border-radius:36px 36px 0 0;padding:clamp(2.6rem,6vw,5rem) 6vw clamp(3.5rem,7vw,6rem)}
+.cols{max-width:1100px;margin:auto;display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem)}
+.toc{position:sticky;top:112px;align-self:start;font-size:.95rem;line-height:1.35}.toc p{font-weight:700;color:var(--deep);margin-bottom:.5rem}
+.toc button{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;padding:.5rem 0 .5rem 1rem;border-left:3px solid #d5dfdc;color:#46605c;transition:color .25s,border-color .25s}.toc button:hover{color:var(--deep)}.toc button[aria-current]{color:var(--deep);font-weight:700;border-color:var(--amber)}
+.text>*{max-width:43rem}
+.text h3{font-size:clamp(1.55rem,3vw,2rem);margin:2.6rem 0 .7rem;scroll-margin-top:110px}.text>h3:first-child,.text>.try:first-child{margin-top:0}
+.text p+p,.text ul+p{margin-top:.9rem}.text ul{padding-left:1.2rem}.text li{margin:.35rem 0}.text li::marker{color:var(--teal)}
+figure{margin:2.2rem 0 .4rem}figure img{width:100%;height:auto;border-radius:18px}figcaption{font-size:.9rem;margin-top:.6rem;color:#46605c}
+
+/* things to try */
+@media(min-aspect-ratio:1/1){#pilonidal .hero:after{background:linear-gradient(90deg,#061718 26%,#061718d9 46%,#06171800 68%)}}
+.text>.try{max-width:none;margin:2.2rem 0;padding:clamp(1.4rem,3.4vw,2.3rem);border-radius:28px;background:var(--mint);scroll-margin-top:100px}
+.try h3{margin:0 0 .4rem}.try p+p{margin-top:.6rem}
+.seg{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.seg button{border:1.5px solid var(--teal);background:#fff;color:var(--deep);font-weight:700;font-size:.95rem;line-height:1.3;border-radius:99px;padding:.7rem 1.15rem;min-height:46px;cursor:pointer;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,2,.5,1)}
+.seg button:active{transform:scale(.94)}.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.js [data-n].away{display:none}
+.q{background:#fff;border-radius:20px;padding:1.2rem 1.3rem;margin-top:.8rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1.4rem;align-items:center}.q .say{font:400 1.25rem/1.3 var(--h);color:var(--deep)}.q .seg{margin:0;flex-wrap:nowrap}
+.why{grid-column:1/-1;margin:0!important}.js .why{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .4s .1s}.js .why span{overflow:hidden;min-height:0}.js .why.shown{grid-template-rows:1fr;opacity:1}.js .why.shown span{padding-top:.7rem}
+.text>.cough{padding:0;overflow:hidden;background:var(--night);color:#e4f2ef;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.cough h3{color:#fff}.cough .stage{height:100%;min-height:300px;position:relative;overflow:hidden}.cough img,.cough canvas{position:absolute;left:50%;top:50%;height:112%;width:auto;aspect-ratio:3/2;max-width:none;transform:translate(-50%,-50%)}.cough .say{padding:2rem 1.8rem;min-height:19rem;display:flex;flex-direction:column;justify-content:center}
+.cough .seg button{background:none;border-color:#8fd0c6;color:#fff}.cough .seg button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--deep)}
+.said{min-height:3.4em}
+.text>.three{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.three section{background:#fff;border-radius:22px;overflow:hidden;transition:opacity .4s,transform .5s var(--ease),box-shadow .4s}.three img{width:100%;height:auto}.three div{padding:1.1rem 1.2rem 1.3rem}.three h3{margin:0 0 .5rem;font-size:1.5rem}.three p{font-size:1rem;line-height:1.55}
+.three.picked section{opacity:.38;transform:scale(.97)}.three.picked .hit{opacity:1;transform:none;box-shadow:0 0 0 3px var(--amber)}
+
+.ticks{display:grid;gap:.6rem;margin-top:1rem}.ticks label{display:flex;gap:.9rem;align-items:flex-start;padding:.9rem 1.1rem;background:#fff;border-radius:16px;line-height:1.5;cursor:pointer}.ticks input{flex:none;width:24px;height:24px;accent-color:var(--teal);cursor:pointer}.ticks :checked+span{color:#46605c}
+.pins div{position:relative}.pins i{position:absolute;translate:-50% -50%;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--amber);color:var(--ink);border:2px solid #fff;font:700 .95rem 'Manrope',system-ui,sans-serif}.pins figcaption{font-size:1rem;color:var(--ink)}.pins ol{padding-left:1.5rem;margin-top:.3rem;columns:2;column-gap:2rem}.pins li{break-inside:avoid;margin:.2rem 0}.pins li::marker{font-weight:700;color:var(--deep)}@media(max-width:600px){.pins i{width:1.6rem;height:1.6rem;font-size:.82rem}.pins ol{columns:1}}
+.help{margin-top:2.6rem;padding:1.3rem 1.5rem;background:#fdf1dc;border-radius:18px}.help h3{margin:0 0 .6rem;font-size:1.4rem}.text .help ul+p{margin-top:.8rem}
+.src{margin-top:2.4rem;font-size:.92rem;border-block:1px solid #cfd8d5;padding:.9rem 0}.src summary{cursor:pointer;font-weight:700;color:var(--deep)}.src ol{padding:.6rem 0 0 1.3rem}.src li{overflow-wrap:anywhere}
+.end{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center}.end h3{margin:0}.end>p{margin:0 0 .6rem!important;flex:1 0 100%}
+.next{position:relative;z-index:1;display:block;height:min(66svh,560px);min-height:400px;overflow:hidden;background:#0d3738;color:#cfe3df;text-decoration:none}
+.next img{position:absolute;right:2vw;top:50%;height:112%;width:auto;max-width:none;transform:translateY(-50%);mix-blend-mode:lighten;-webkit-mask:radial-gradient(closest-side,#000 60%,#0000);mask:radial-gradient(closest-side,#000 60%,#0000);transition:transform 1s cubic-bezier(.2,.7,.2,1)}.next:hover img{transform:translateY(-50%) scale(1.07)}
+.next div{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(32rem,88vw)}.next h2{color:#fff;font-size:clamp(2.1rem,4.4vw,3.6rem);margin:.4rem 0 1.4rem}
+footer{position:relative;z-index:1;background:#041d1e;color:#9fc4bd;padding:3rem 6vw;font-size:.9rem}
+
+@media(min-width:761px) and (max-width:920px){#nav{gap:.85rem}.brand b{font-size:1.05rem}}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);gap:2.4rem}.toc{position:static;max-width:43rem}
+/* the list becomes a row of covers to swipe */
+#all{width:auto;padding-top:6.6rem;padding-bottom:2rem}.top{display:block;padding:0 6vw;margin-bottom:1.2rem}.top h1{margin-bottom:.4rem}#all>.tag{padding:0 6vw;text-align:center}
+.lane{display:contents}.doors{display:flex;gap:12px;height:clamp(430px,calc(100svh - 385px),620px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 9vw;scrollbar-width:none}.doors::-webkit-scrollbar{display:none}
+.door,.door.on{flex:0 0 min(82vw,480px);scroll-snap-align:center;background:#0d3738}.name{display:none}.in{opacity:1;width:100%;padding:4rem 1.5rem 1.5rem}.in h2{font-size:clamp(1.6rem,7vw,2.2rem)}.in ul{margin-top:.6rem}.door>img,.door>canvas{opacity:1;height:62%}.count{display:block}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:3px 6vw;margin-bottom:.9rem;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:44px;padding:.5rem 1rem;border:1px solid #ffffff3d;border-radius:99px;background:none;color:#e4f2ef;font-weight:700;font-size:.92rem;cursor:pointer}.chips [aria-current]{background:var(--mint);border-color:var(--mint);color:var(--deep)}}
+@media(min-width:1001px) and (max-height:760px){.in>p{display:none}.in h2{margin-bottom:.6rem}}
+@media(max-width:600px){.in>p{display:none}.in h2{font-size:clamp(1.45rem,6.4vw,1.7rem)}}
+@media(max-width:1000px) and (max-height:560px){.doors{height:330px}.door,.door.on{flex-basis:480px}.in{padding:2rem 1.5rem 1.2rem;background:linear-gradient(90deg,#0d3738f2 45%,#0d373800);height:100%;align-content:end}.in>p{display:none}.in h2{font-size:1.5rem;max-width:11em}.in ul{line-height:1.5}.door>img,.door>canvas{height:100%;left:72%;top:0}}
+@media(max-width:760px){header{gap:.5rem}.brand{gap:8px}.brand img{width:36px;height:36px}.brand b{font-size:clamp(.95rem,4.6vw,1.12rem)}header .btn{padding:.85rem 1.2rem}.menu{display:block}
+#nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:.6rem;border-radius:22px;background:var(--paper);box-shadow:0 8px 30px rgba(0,0,0,.18)}#nav.open{display:grid;gap:0}#nav a{padding:.8rem 1rem;font-size:1.05rem}
+.q{grid-template-columns:minmax(0,1fr)}.q .seg{margin-top:.7rem}.text>.cough,.text>.three{grid-template-columns:minmax(0,1fr)}.cough .stage{height:270px;min-height:0}.cough .say{padding:1.4rem 1.4rem 1.6rem;min-height:15.5rem;justify-content:start}.sheet{border-radius:28px 28px 0 0}
+.three section{display:grid;grid-template-columns:7.2rem minmax(0,1fr);align-items:center}.three img{height:100%;object-fit:cover}.next img{right:auto;left:50%;top:0;height:58%;transform:translateX(-50%)}.next:hover img{transform:translateX(-50%) scale(1.05)}.next div{top:auto;bottom:2rem;transform:none}.next h2{margin:.2rem 0 1rem}}
+@media(max-aspect-ratio:1/1){.hero>img,.hero>canvas{right:auto;left:50%;top:clamp(70px,9svh,110px);height:min(50svh,86vw);transform:translateX(-50%) scale(calc(1 + var(--in,0)*.12))}.hero:after{background:linear-gradient(#06171800 35%,#061718e6 62%)}.hero-in{bottom:2.6rem;width:min(40rem,88vw)}.hero h1{font-size:clamp(2.1rem,min(9.6vw,6svh),4.4rem)}.lead{font-size:1.05rem;line-height:1.5;margin:.8rem 0 1.1rem}.back{margin-bottom:.2rem}.row{margin-bottom:.7rem}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.hero{height:100svh;min-height:330px}.hero-in{bottom:1.6rem}.hero-in .lead{display:none}.hero h1{font-size:2.1rem;margin-bottom:.8rem}.back{margin-bottom:0}.row{margin-bottom:.4rem}}
+@media(max-height:700px) and (max-aspect-ratio:1/1){.hero>img,.hero>canvas{top:62px;height:44svh}.hero h1{font-size:clamp(1.8rem,8.6vw,2.4rem);margin-bottom:1rem}.hero-in .lead{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40"><b>Dr. Nishi Rampa</b></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="index.html#conditions">Treatments</a><a href="index.html#about">About</a><a href="index.html#faq">FAQ</a><a href="#all" aria-current="page">Blog</a><a href="index.html#visit">Visit</a></nav><a class="btn" href="index.html#book">Book</a></header>
+
+<main>
+<div id="all">
+  <div class="top"><h1>Open a question</h1><p>Nine short reads on common problems: what they are, how they are treated and when to get help.</p></div>
+  <div class="chips" role="group" aria-label="Go to an article"><button type="button" data-k="gallstones">Gallstones</button><button type="button" data-k="appendicitis">Appendicitis</button><button type="button" data-k="hernia">Hernia</button><button type="button" data-k="piles">Piles, fissure, fistula</button><button type="button" data-k="pilonidal">Pilonidal sinus</button><button type="button" data-k="circumcision">Circumcision</button><button type="button" data-k="ulcers">Skin ulcers</button><button type="button" data-k="foot">Diabetic foot</button><button type="button" data-k="cellulitis">Cellulitis</button></div>
+  <div class="doors">
+   <div class="lane">
+    <a class="door" href="#gallstones" aria-labelledby="d-gallstones"><img src="assets/blog/gallstones/15.webp" width="1320" height="880" alt="" data-turn="gallstones"><span class="name" aria-hidden="true">Gallstones</span><div class="in"><h2 id="d-gallstones">Gallstones: when to watch, when to operate</h2><p>Many people have stones and never feel them. What changes when they start to hurt?</p><ul><li>Three common beliefs, put to the test</li><li>What a gallbladder attack feels like</li><li>Life without a gallbladder</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#appendicitis" aria-labelledby="d-appendicitis"><img src="assets/blog/appendicitis/15.webp" width="1320" height="880" alt="" data-turn="appendicitis"><span class="name" aria-hidden="true">Appendicitis</span><div class="in"><h2 id="d-appendicitis">Can antibiotics treat appendicitis without surgery?</h2><p>Sometimes, yes. But it often comes back.</p><ul><li>When antibiotics may be enough</li><li>Who should not rely on antibiotics</li><li>Three questions for your surgeon</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#hernia" aria-labelledby="d-hernia"><img src="assets/blog/hernia/15.webp" width="1320" height="880" alt="" data-turn="hernia"><span class="name" aria-hidden="true">Hernia</span><div class="in"><h2 id="d-hernia">Does every hernia need an operation?</h2><p>When waiting is reasonable, and when it is not.</p><ul><li>See what a cough does to a hernia</li><li>When repair is advised</li><li>Keyhole, open or stitches, compared</li></ul><span class="btn">Open article</span></div></a>
+   </div>
+   <div class="lane">
+    <a class="door" href="#piles" aria-labelledby="d-piles"><img src="assets/blog/piles/15.webp" width="1320" height="880" alt="" data-turn="piles"><span class="name" aria-hidden="true">Piles, fissure, fistula</span><div class="in"><h2 id="d-piles">Piles, fissure or fistula: how to tell them apart</h2><p>They are often confused. They feel different and are treated differently.</p><ul><li>Match what you notice</li><li>Why bleeding always needs a check</li><li>Habits that help prevent them</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#pilonidal" aria-labelledby="d-pilonidal"><img src="assets/blog/pilonidal/15.webp" width="1320" height="880" alt="" loading="lazy" data-turn="pilonidal"><span class="name" aria-hidden="true">Pilonidal sinus</span><div class="in"><h2 id="d-pilonidal">Pain near the tailbone: could it be a pilonidal sinus?</h2><p>It often looks like a simple boil, but it keeps coming back.</p><ul><li>What is happening under the skin</li><li>What raises the risk</li><li>Treatments, from small to large</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#circumcision" aria-labelledby="d-circumcision"><img src="assets/blog/circumcision/15.webp" width="1320" height="880" alt="" loading="lazy" data-turn="circumcision"><span class="name" aria-hidden="true">Circumcision</span><div class="in"><h2 id="d-circumcision">When is circumcision needed?</h2><p>Not every tight foreskin requires surgery.</p><ul><li>Conditions that may require it</li><li>Symptoms you should not ignore</li><li>When it is urgent</li></ul><span class="btn">Open article</span></div></a>
+   </div>
+   <div class="lane">
+    <a class="door" href="#ulcers" aria-labelledby="d-ulcers"><img src="assets/blog/ulcers/15.webp" width="1320" height="880" alt="" loading="lazy" data-turn="ulcers"><span class="name" aria-hidden="true">Skin ulcers</span><div class="in"><h2 id="d-ulcers">Why is my wound not healing?</h2><p>A wound that does not heal deserves attention.</p><ul><li>Five types of ulcer</li><li>How they are treated</li><li>When to consult a surgeon</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#foot" aria-labelledby="d-foot"><img src="assets/blog/foot/15.webp" width="1320" height="880" alt="" loading="lazy" data-turn="foot"><span class="name" aria-hidden="true">Diabetic foot</span><div class="in"><h2 id="d-foot">Diabetes and your feet: how to prevent a serious wound</h2><p>A small wound can become a serious problem without being felt.</p><ul><li>Why foot problems occur</li><li>A daily foot check</li><li>How the limb is protected</li></ul><span class="btn">Open article</span></div></a>
+    <a class="door" href="#cellulitis" aria-labelledby="d-cellulitis"><img src="assets/blog/cellulitis/15.webp" width="1320" height="880" alt="" loading="lazy" data-turn="cellulitis"><span class="name" aria-hidden="true">Cellulitis</span><div class="in"><h2 id="d-cellulitis">Red, swollen, painful skin: could it be cellulitis?</h2><p>A skin infection that can spread if it is not treated promptly.</p><ul><li>How the infection gets in</li><li>Common symptoms</li><li>Antibiotics or surgery?</li></ul><span class="btn">Open article</span></div></a>
+   </div>
+  </div>
+  <p class="count" aria-hidden="true">1 of 9</p>
+  <p class="tag">Draft text, for the doctor's approval</p>
+</div>
+
+<article class="post" id="gallstones" aria-labelledby="t-gallstones">
+<div class="hero"><img src="assets/blog/gallstones/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a see-through gallbladder with yellow stones inside, just under the liver" data-turn="gallstones">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-gallstones" tabindex="-1">Gallstones: when to watch, when to operate</h1><p class="lead">Finding stones on a scan does not always mean you need surgery. What matters most is whether they cause symptoms.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>3 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <div class="try"><h3>True or false?</h3><p>Three things people often hear about gallstones.</p>
+    <div class="q" data-a="False"><p class="say">If a scan shows gallstones, they must come out.</p><div class="seg"><button type="button">True</button><button type="button">False</button></div><p class="why" role="status"><b>False.</b> Most stones cause no symptoms and are usually left alone.</p></div>
+    <div class="q" data-a="True"><p class="say">You can live normally without a gallbladder.</p><div class="seg"><button type="button">True</button><button type="button">False</button></div><p class="why" role="status"><b>True.</b> Bile then flows straight from the liver into the bowel.</p></div>
+    <div class="q" data-a="False"><p class="say">Losing weight very fast helps prevent gallstones.</p><div class="seg"><button type="button">True</button><button type="button">False</button></div><p class="why" role="status"><b>False.</b> Rapid weight loss can raise the risk. Slow and steady is safer.</p></div>
+  </div>
+  <h3>Most gallstones are silent</h3>
+  <p>The gallbladder is a small pouch under the liver that stores bile, a fluid that helps digest fat. Stones can form inside it. In most people who have them, they cause no symptoms. They are often found by chance, during a scan for something else.</p>
+  <p>Silent stones do not stop the gallbladder or liver from working, so they usually do not need treatment. The gallbladder is usually removed only if the stones cause symptoms. There are exceptions, so ask what applies to you.</p>
+  <h3>What a gallbladder attack feels like</h3>
+  <p>An attack happens when a stone blocks the flow of bile. The usual signs are:</p>
+  <ul><li>Pain in the upper right side of the belly, sometimes lasting several hours</li><li>Pain that often follows a heavy meal</li><li>Pain that often comes in the evening or at night</li></ul>
+  <p>The pain may stop when the stone moves. But after one attack, more are likely. This is the time to see a surgeon, even if you feel well again.</p>
+  <h3>Why remove the gallbladder, and not just the stones?</h3>
+  <p>Medicines can dissolve some small stones, but this can take months or years, and stones can return. Removing the gallbladder removes the place where they form. You can live normally without it, because bile then flows straight from the liver into the bowel.</p>
+  <figure><img src="assets/how/lg/a060.webp" width="1080" height="720" loading="lazy" alt="3D picture of keyhole surgery: thin instruments reach the gallbladder through small cuts"><figcaption>Keyhole surgery: a camera and thin instruments reach the gallbladder through small cuts.</figcaption></figure>
+  <h3>Recovery</h3>
+  <p>The operation is usually done by keyhole surgery. Many people go home the same day and return to normal activity in about a week. Open surgery is needed in some cases, such as severe infection or scarring, and recovery then takes about a month.</p>
+  <p>Some people have softer or more frequent stools afterwards. This is usually temporary. Serious problems are uncommon but can happen. Injury to the bile duct is the main one to ask your surgeon about.</p>
+  <h3>Can food help?</h3>
+  <p>Food cannot clear stones that are already there. To lower the chance of getting them, eat more fibre, choose healthy fats and cut down on sugar and fried food. Avoid losing weight very quickly, which can raise the risk.</p>
+  <div class="help"><h3>Get medical help the same day if</h3><ul><li>The pain lasts several hours</li><li>You have fever or chills</li><li>Your skin or eyes look yellow</li><li>Your urine is dark like tea, or your stools are pale</li><li>You keep vomiting</li></ul></div>
+  <details class="src"><summary>Read more from trusted health sites</summary><ol><li>US National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/symptoms-causes">Symptoms and causes of gallstones</a></li><li>NIDDK. <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/treatment">Treatment for gallstones</a></li><li>NIDDK. <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/eating-diet-nutrition">Eating, diet and nutrition for gallstones</a></li></ol></details>
+  
+  <div class="end"><h3>Have gallstones on a scan?</h3><p>Bring the report to your visit.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#appendicitis" aria-label="Next article: Can antibiotics treat appendicitis without surgery?"><img src="assets/blog/appendicitis/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Can antibiotics treat appendicitis without surgery?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="appendicitis" aria-labelledby="t-appendicitis">
+<div class="hero"><img src="assets/blog/appendicitis/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a red, swollen appendix at the start of the large bowel" data-turn="appendicitis">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-appendicitis" tabindex="-1">Can antibiotics treat appendicitis without surgery?</h1><p class="lead">For some adults who come early, yes. But a good number still need an operation later, and it is not a choice to make at home.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>The usual treatment</h3>
+  <p>The appendix is a small tube joined to the large bowel. When it becomes inflamed, the usual treatment is an operation to remove it, often by keyhole surgery. You do not need your appendix, so removing it is not harmful in itself. It also means the problem cannot come back.</p>
+  <h3>When antibiotics may be enough</h3>
+  <p>Antibiotics can be an option for some adults who come early, after a scan and a surgeon's advice. But appendicitis often comes back, and a good number of people still need an operation later.</p>
+  <h3>What this means for you</h3>
+  <ul><li>If you choose antibiotics, you need follow-up, and you should know the signs of appendicitis coming back.</li><li>They are a poor fit if the scan shows a hard deposit blocking the appendix.</li><li>A burst appendix is a different, more serious problem. It should not be treated as a mild case.</li></ul>
+  <p>Do not take leftover antibiotics at home for belly pain. A doctor needs to make the diagnosis and check on you afterwards.</p>
+  <h3>Why coming early matters most</h3>
+  <p>Without quick treatment, the appendix can burst. Surgery is best done within 24 to 48 hours of the first symptoms. Early on, there are usually more choices and the operation is usually simpler. <a href="index.html#early">See how early and late appendicitis compare</a>.</p>
+  <h3>Questions to ask your surgeon</h3>
+  <ul><li>Is my appendicitis uncomplicated on the scan?</li><li>Is there a hard deposit in the appendix?</li><li>What would happen if I had surgery now, and if I waited?</li></ul>
+  <div class="help"><h3>Go to an emergency department if</h3><ul><li>Belly pain is severe or suddenly spreads across the whole belly</li><li>The belly feels hard, or it hurts to move</li><li>There is confusion, fainting or trouble breathing</li></ul><p style="margin-top:.7rem">For pain that moves to the lower right side or keeps getting worse, see a doctor the same day.</p></div>
+  <details class="src"><summary>Read more from trusted health sites</summary><ol><li>UK National Health Service (NHS). <a href="https://www.nhs.uk/conditions/appendicitis/">Appendicitis</a></li></ol></details>
+  
+  <div class="end"><h3>Belly pain now?</h3><p>Do not wait for an online appointment. See a doctor today.</p><div><a class="btn" href="index.html#early">Know the warning signs</a></div></div>
+</div></div></div>
+<a class="next" href="#hernia" aria-label="Next article: Does every hernia need an operation?"><img src="assets/blog/hernia/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Does every hernia need an operation?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="hernia" aria-labelledby="t-hernia">
+<div class="hero"><img src="assets/blog/hernia/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of the belly showing bowel pushing through the muscle wall at the navel and the groin" data-turn="hernia">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-hernia" tabindex="-1">Does every hernia need an operation?</h1><p class="lead">Not always straight away. It depends on where the hernia is, what you feel, and who you are.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>3 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>What a hernia is</h3>
+  <p>A hernia happens when tissue or bowel pushes through a weak spot in the muscle wall. The common places are the groin and the navel. You may see a bulge that grows when you cough and shrinks when you lie down. Some people feel a heavy, dragging ache.</p>
+  <div class="try cough"><div class="stage"><img src="assets/blog/cough/0.webp" width="1320" height="880" loading="lazy" alt="3D side view of the groin: a loop of bowel sits behind a gap in the muscle wall and pushes out when you cough" data-turn="cough"></div>
+    <div class="say"><h3>What a cough does</h3><div class="seg"><button type="button" data-n="1">Cough</button><button type="button" data-n="0">Lie down</button></div>
+    <div role="status"><p data-n="1">Pressure in the belly rises and pushes a loop of bowel out through the gap. You may see or feel a bulge.</p><p data-n="0">The pressure drops and the bowel slides back. The bulge shrinks, but the gap is still there.</p></div></div>
+  </div>
+  <h3>When waiting can be reasonable</h3>
+  <p>Men who have a groin hernia with few or no symptoms may choose to wait and have check-ups, because the risk of an emergency is low. Most of them do need surgery in the end, so it is worth discussing both paths early.</p>
+  <h3>When repair is advised</h3>
+  <ul><li><b>The hernia causes symptoms.</b> Groin hernias with symptoms should be treated with surgery.</li><li><b>It is a femoral hernia.</b> This type sits at the top of the thigh. Timely repair is suggested.</li><li><b>You are a woman with a groin hernia.</b> Keyhole repair is suggested where the skill is available, partly because a femoral hernia can otherwise be missed. In pregnancy, waiting is usually suggested, because the swelling is often not a hernia.</li></ul>
+  <figure><img src="assets/service2.webp" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;object-position:50% 12%" alt="A surgeon in a mask, cap and gown at work in the operating theatre"><figcaption>In the operating theatre.</figcaption></figure>
+  <h3>Keyhole or open, mesh or stitches?</h3>
+  <p>No single method suits every hernia. For groin hernias, the first choice is usually a mesh, a thin sheet that supports the weak spot.</p>
+  <div class="try"><h3>Compare the repairs</h3>
+    <div class="seg"><button type="button" data-n="a">Keyhole with mesh</button><button type="button" data-n="b">Open with mesh</button><button type="button" data-n="c">Stitches only</button></div>
+    <div role="status"><p data-n="a"><b>Several small cuts.</b> A camera and thin instruments place the mesh from the inside. Where the skills and equipment are available, recovery is faster and the risk of long-lasting pain is lower.</p><p data-n="b"><b>One cut over the hernia.</b> The mesh is placed over the weak spot. It is a well-tested option, and it can often be done with local anaesthetic.</p><p data-n="c"><b>One cut, no mesh.</b> The muscle layers are stitched together. It can be offered after a proper discussion of the results.</p></div>
+  </div>
+  <h3>After a groin hernia repair</h3>
+  <p>Most people can go home the same day if they have support at home. You can usually return to normal activity as soon as it feels comfortable.</p>
+  <p>It is fair to know the downsides too. Some people have pain that lasts for months after a groin repair. It tends to lessen with time.</p>
+  <div class="help"><h3>Go to an emergency department if</h3><ul><li>The bulge turns hard or very painful</li><li>It can no longer be pushed back</li><li>You are vomiting, your belly is swollen, or you cannot pass stool or gas</li></ul><p style="margin-top:.7rem">The bowel may be trapped. This needs treatment at once.</p></div>
+  <details class="src"><summary>Read more from trusted health sites</summary><ol><li>UK National Health Service (NHS). <a href="https://www.nhs.uk/conditions/hernia/">Hernia</a></li></ol></details>
+  
+  <div class="end"><h3>Noticed a bulge?</h3><p>An examination is often enough to tell what it is.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#piles" aria-label="Next article: Piles, fissure or fistula: how to tell them apart"><img src="assets/blog/piles/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Piles, fissure or fistula: how to tell them apart</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="piles" aria-labelledby="t-piles">
+<div class="hero"><img src="assets/blog/piles/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of piles: swollen blood vessels inside and just outside the anus" data-turn="piles">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-piles" tabindex="-1">Piles, fissure or fistula: how to tell them apart</h1><p class="lead">Many people call every problem in this area "piles". These are three different conditions, and the right treatment depends on which one it is.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>3 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <div class="try match"><h3>What do you notice?</h3><p>Choose one to see which conditions it can fit.</p>
+    <div class="seg"><button type="button" data-hit="piles fissure fistula" data-say="All three can bleed. Bleeding alone cannot tell you which one it is, so have it checked.">Bright red blood</button><button type="button" data-hit="fissure" data-say="Sharp pain while passing stool is typical of a fissure.">Sharp pain with stool</button><button type="button" data-hit="piles" data-say="Itching is common with piles.">Itching</button><button type="button" data-hit="piles" data-say="Soft lumps in or around the anus are often piles. Any new lump should still be examined.">Soft lump</button><button type="button" data-hit="fistula" data-say="Pus or a smelly discharge can mean a fistula or an abscess.">Pus or discharge</button><button type="button" data-hit="fistula" data-say="Swelling that keeps returning can mean a fistula or an abscess.">Swelling that returns</button></div>
+    <p class="said" role="status">This is a guide, not a diagnosis. Only an examination can tell for sure.</p>
+  </div>
+  <div class="three">
+    <section data-k="piles"><img src="assets/blog/type-piles.webp" width="700" height="525" loading="lazy" alt="3D picture of swollen blood vessels inside and just outside the anus"><div><h3>Piles</h3><p><b>What it is:</b> swollen blood vessels.</p><p><b>Typical signs:</b> bright red blood after passing stool, itching, soft lumps.</p></div></section>
+    <section data-k="fissure"><img src="assets/blog/type-fissure.webp" width="700" height="525" loading="lazy" alt="3D picture of a small red tear in the lining of the anus"><div><h3>Fissure</h3><p><b>What it is:</b> a small tear in the lining.</p><p><b>Typical signs:</b> sharp pain while passing stool, then burning that can last for hours.</p></div></section>
+    <section data-k="fistula"><img src="assets/blog/type-fistula.webp" width="700" height="525" loading="lazy" alt="3D picture of a yellow tunnel running from inside the anus to the skin nearby"><div><h3>Fistula</h3><p><b>What it is:</b> a small tunnel from the bowel to the skin.</p><p><b>Typical signs:</b> pus or smelly discharge, throbbing pain, swelling that returns.</p></div></section>
+  </div>
+  <h3>Do not assume that bleeding is piles</h3>
+  <p>Bleeding can have other causes, including some serious ones. Have it checked at least once, even if it stops, and do not be embarrassed. Doctors see these problems very often, and an examination is usually short.</p>
+  <h3>Piles: simple steps come first</h3>
+  <p>Many piles settle with more fibre, more fluids and less straining. Fibre helps with both the symptoms and the bleeding.</p>
+  <p>If piles keep coming back, there are short procedures, such as placing a small rubber band around them. Surgery is for large piles, or when other treatments have not worked.</p>
+  <h3>Fissure: most heal without surgery</h3>
+  <p>Soft stools and warm baths help the tear heal. If it does not, a doctor can prescribe a cream, which may be needed for up to 8 weeks. If that fails, an injection or a small operation can relax the muscle so the tear can heal.</p>
+  <h3>Fistula: usually needs an operation</h3>
+  <p>Most fistulas start after an abscess, which is a collection of pus. They rarely heal without surgery. The type of operation depends on the path of the tunnel and the muscle around it, so a scan such as an MRI may be needed first.</p>
+  <h3>Habits that help prevent piles and fissures</h3>
+  <ul><li>Eat fibre every day: fruit, vegetables, beans, lentils and whole grains</li><li>Drink enough water</li><li>Go when you feel the urge, and do not strain</li><li>Do not sit on the toilet longer than you need to</li></ul>
+  <div class="help"><h3>Go to an emergency department if</h3><ul><li>Bleeding does not stop, or you see large clots</li><li>The pain is severe</li></ul><p style="margin-top:.7rem">See a doctor the same day if you have fever, or pus with swelling near the anus.</p></div>
+  <details class="src"><summary>Read more from trusted health sites</summary><ol><li>UK National Health Service (NHS). <a href="https://www.nhs.uk/conditions/piles-haemorrhoids/">Piles (haemorrhoids)</a></li><li>NHS. <a href="https://www.nhs.uk/conditions/anal-fissure/">Anal fissure</a></li><li>NHS. <a href="https://www.nhs.uk/conditions/anal-fistula/">Anal fistula</a></li></ol></details>
+  
+  <div class="end"><h3>Not sure which one it is?</h3><p>You do not need to know before you come.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#pilonidal" aria-label="Next article: Pain near the tailbone: could it be a pilonidal sinus?"><img src="assets/blog/pilonidal/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Pain near the tailbone: could it be a pilonidal sinus?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="pilonidal" aria-labelledby="t-pilonidal">
+<div class="hero"><img src="assets/blog/pilonidal/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a pilonidal sinus from behind, cut open to show hairs trapped in a cavity under the skin" data-turn="pilonidal">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-pilonidal" tabindex="-1">Pain near the tailbone: could it be a pilonidal sinus?</h1><p class="lead">A pilonidal sinus is a small tunnel or cavity in the skin near the tailbone, usually in the cleft between the buttocks.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>What a pilonidal sinus is</h3>
+  <p>It commonly occurs when loose hairs penetrate the skin and trigger inflammation or infection. It may first appear as a small opening or pit in the skin.</p>
+  <p>Some patients have recurrent pain, swelling and discharge. Others develop a painful abscess that requires urgent drainage.</p>
+  <figure class="pins"><div><img src="assets/blog/pilonidal/15.webp" width="1320" height="880" loading="lazy" alt="Close 3D view of a pilonidal sinus with one side cut open. The numbers match the list below"><i style="left:60%;top:57%">1</i><i style="left:49.5%;top:34%">2</i><i style="left:36%;top:72%">3</i><i style="left:30%;top:50%">4</i><i style="left:36%;top:14%">5</i></div><figcaption><b>Inside a pilonidal sinus</b><ol><li>Openings (pits) in the skin</li><li>Cavity with trapped hairs</li><li>Fat</li><li>Muscle</li><li>Bone</li></ol></figcaption></figure>
+  <h3>What causes it?</h3>
+  <p>Loose hairs become trapped in the deep cleft between the buttocks and penetrate the skin. The body reacts to them as something foreign. This causes inflammation and sometimes infection.</p>
+  <p>Factors that may increase the risk include:</p>
+  <ul><li>Excessive body hair</li><li>A deep cleft between the buttocks</li><li>Prolonged sitting</li><li>Friction and repeated pressure in the area</li><li>Excess sweating and moisture</li><li>Previous episodes of pilonidal infection</li><li>Family history of pilonidal disease</li></ul>
+  <h3>What are the symptoms?</h3>
+  <p>Symptoms vary. They depend on whether the sinus is uncomplicated, chronically infected or has developed into an abscess. Common symptoms include:</p>
+  <ul><li>Small pits or openings in the skin near the tailbone</li><li>Pain or discomfort while sitting</li><li>Swelling or tenderness in the buttock cleft</li><li>Recurrent discharge of pus or blood</li><li>Unpleasant-smelling discharge</li><li>Repeated episodes of swelling and infection</li></ul>
+  <p>Some people may have a sinus without pain or obvious symptoms.</p>
+  <div class="try"><h3>What are the treatment options?</h3><p>Treatment depends on whether there is an acute abscess, a simple sinus, or complex or recurrent disease. Choose one to see what it means.</p>
+    <div class="seg"><button type="button" data-n="0">Observation and hair management</button><button type="button" data-n="1">Incision and drainage</button><button type="button" data-n="2">Unroofing and curettage</button><button type="button" data-n="3">Excision</button><button type="button" data-n="4">Flap procedures</button></div>
+    <div role="status"><p data-n="0"><b>Observation and hair management.</b> The area is watched, and hair around it is kept under control.</p><p data-n="1"><b>Incision and drainage.</b> An abscess is opened so the pus can drain.</p><p data-n="2"><b>Unroofing and curettage.</b> The tunnel is opened along its length and cleaned out.</p><p data-n="3"><b>Excision.</b> The sinus is cut out.</p><p data-n="4"><b>Flap procedures.</b> After the sinus is removed, nearby skin and tissue are moved to cover the area.</p></div>
+  </div>
+  <h3>Choosing the right procedure</h3>
+  <p>Pilonidal sinus is not a one-size-fits-all surgical condition. The aim is to treat the infection, remove or eliminate the sinus tracts, and choose a procedure that offers good healing with the lowest reasonable risk of recurrence.</p>
+  <p>Treatment may range from a small minimally invasive procedure to more extensive surgery with flap reconstruction, depending on the disease.</p>
+  <div class="help"><h3>See a surgeon if you notice</h3><ul><li>Recurrent swelling or pain near the tailbone</li><li>Pus or blood coming from an opening in the buttock cleft</li><li>A painful lump that makes sitting uncomfortable</li><li>Repeated episodes of infection in the same area</li><li>A wound that does not heal after previous drainage or surgery</li></ul></div>
+  <div class="end"><h3>Swelling, pain or discharge that keeps returning?</h3><p>Don't keep treating it as a simple boil. Book a consultation to have the sinus assessed and discuss the most appropriate treatment for you.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#circumcision" aria-label="Next article: When is circumcision needed?"><img src="assets/blog/circumcision/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>When is circumcision needed?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="circumcision" aria-labelledby="t-circumcision">
+<div class="hero"><img src="assets/blog/circumcision/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a see-through body from the front" data-turn="circumcision">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-circumcision" tabindex="-1">When is circumcision needed?</h1><p class="lead">Circumcision is a surgical procedure in which the foreskin covering the head of the penis is removed.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>Why it is done</h3>
+  <p>It may be performed for medical reasons or, in some cases, for personal, cultural or religious preferences.</p>
+  <p>Not every tight foreskin requires surgery. The decision depends on symptoms, age, examination findings and response to appropriate non-surgical treatment.</p>
+  <h3>What conditions may require circumcision?</h3>
+  <ul><li><b>Phimosis (tight foreskin).</b> The foreskin cannot be retracted comfortably over the head of the penis. It may cause pain, difficulty with hygiene, painful erections or problems during urination.</li><li><b>Recurrent balanitis or balanoposthitis.</b> Repeated inflammation or infection of the head of the penis and foreskin, causing redness, swelling, itching, pain or discharge.</li><li><b>Paraphimosis.</b> The retracted foreskin becomes trapped behind the head of the penis and cannot be brought forward. This can cause swelling and impaired blood circulation, and requires urgent medical attention.</li><li><b>Scarring or narrowing of the foreskin.</b> Conditions such as lichen sclerosus can cause progressive tightening and scarring.</li><li><b>Recurrent foreskin-related infections or urinary problems.</b> Selected patients may benefit from circumcision after assessment of the underlying cause.</li></ul>
+  <h3>Do not force it</h3>
+  <p>The foreskin should never be forcibly retracted, as this can cause pain, tearing and scarring.</p>
+  <h3>Symptoms you should not ignore</h3>
+  <p>Consult a doctor if you experience:</p>
+  <ul><li>Difficulty or inability to retract the foreskin</li><li>Pain during erections or sexual activity</li><li>Pain, burning or difficulty while passing urine</li><li>Recurrent redness, itching, swelling or discharge</li><li>Cracks, bleeding or scarring of the foreskin</li><li>Repeated infections despite treatment</li></ul>
+  <div class="help"><h3>Get urgent medical attention if</h3><p>The foreskin has been pulled back, is trapped behind the head of the penis and cannot be brought forward.</p></div>
+  <div class="end"><h3>Not sure if surgery is needed?</h3><p>An examination comes first.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#ulcers" aria-label="Next article: Why is my wound not healing?"><img src="assets/blog/ulcers/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Why is my wound not healing?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="ulcers" aria-labelledby="t-ulcers">
+<div class="hero"><img src="assets/blog/ulcers/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a lower leg and foot with three open sores" data-turn="ulcers">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-ulcers" tabindex="-1">Why is my wound not healing?</h1><p class="lead">Skin ulcers are open sores that develop when the skin and underlying tissues are damaged.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>What causes a skin ulcer?</h3>
+  <p>Ulcers may occur following an injury, or due to poor blood circulation, prolonged pressure, infection or an underlying skin condition, including cancer.</p>
+  <p>While some wounds heal with regular wound care, others require specialised treatment, surgical intervention or reconstruction. Early evaluation helps prevent complications and improves the chances of successful healing.</p>
+  <div class="try"><h3>Types of ulcer</h3><p>The right treatment depends on the type. Choose one to read about it.</p>
+    <div class="seg"><button type="button" data-n="0">After an injury</button><button type="button" data-n="1">Venous ulcers</button><button type="button" data-n="2">Arterial ulcers</button><button type="button" data-n="3">Pressure ulcers (bedsores)</button><button type="button" data-n="4">Cancerous ulcers</button></div>
+    <div role="status"><p data-n="0"><b>After an injury.</b> These wounds develop following an injury such as a cut, fall, road traffic accident, burn, crush injury or surgical wound complication. Sometimes a wound that initially appears minor fails to heal or progressively increases in size.</p><p data-n="1"><b>Venous ulcers.</b> These occur due to poor functioning of the veins in the legs. When blood does not return efficiently towards the heart, pressure builds up in the leg veins, damaging the surrounding skin and tissues.</p><p data-n="2"><b>Arterial ulcers.</b> These occur when blood supply to the skin is reduced due to narrowing or blockage of the arteries. They are commonly seen in the feet and toes.</p><p data-n="3"><b>Pressure ulcers (bedsores).</b> These develop when prolonged pressure reduces blood supply to the skin and underlying tissues. They commonly affect patients who are bedridden, have limited mobility or cannot change their position regularly.</p><p data-n="4"><b>Cancerous ulcers.</b> Some skin cancers can present as an ulcer or an abnormal wound that does not heal. Occasionally, a long-standing wound or scar may undergo malignant transformation, which means it turns into cancer.</p></div>
+  </div>
+  <h3>Treatment options</h3>
+  <p>Treatment is individualised and may involve:</p>
+  <ul><li><b>Wound dressings</b></li><li><b>Debridement:</b> removing dead or infected tissue</li><li><b>Antibiotics</b></li><li><b>Compression therapy:</b> firm bandages or stockings on the leg</li><li><b>Negative pressure wound therapy:</b> a sealed dressing with gentle suction</li><li><b>Skin grafting:</b> covering the wound with skin from another part of the body</li><li><b>Flap reconstruction:</b> moving nearby tissue to cover the wound</li><li><b>Vascular procedures:</b> improving the blood flow</li><li><b>Surgical excision:</b> cutting out the ulcer</li></ul>
+  <div class="help"><h3>Consult a surgeon if a wound or ulcer</h3><ul><li>Does not show signs of healing despite regular wound care</li><li>Is increasing in size or depth</li><li>Develops increasing pain, redness, swelling or discharge</li><li>Has foul-smelling discharge or surrounding skin changes</li><li>Shows blackened tissue, or exposed tendon or bone</li><li>Bleeds easily or develops unusual raised or thickened edges</li></ul></div>
+  <div class="end"><h3>Have a wound that is not healing?</h3><p>Do not ignore it. Book a consultation to find the cause.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#foot" aria-label="Next article: Diabetes and your feet: how to prevent a serious wound"><img src="assets/blog/foot/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Diabetes and your feet: how to prevent a serious wound</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="foot" aria-labelledby="t-foot">
+<div class="hero"><img src="assets/blog/foot/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of a foot with an open wound on its outer side" data-turn="foot">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-foot" tabindex="-1">Diabetes and your feet: how to prevent a serious wound</h1><p class="lead">A small wound on the foot can become a serious problem in a person with diabetes. Early assessment and appropriate treatment can prevent complications.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>What is diabetic foot?</h3>
+  <p>Diabetes can damage nerves and reduce blood circulation, making it harder to feel injuries and allowing wounds to progress without being noticed.</p>
+  <p>Diabetic foot problems range from calluses and minor wounds to deep ulcers, infections and gangrene.</p>
+  <div class="try"><h3>Why do diabetic foot problems occur?</h3><p>Three major factors contribute. Choose one.</p>
+    <div class="seg"><button type="button" data-n="0">Nerve damage</button><button type="button" data-n="1">Poor blood circulation</button><button type="button" data-n="2">Infection</button></div>
+    <div role="status"><p data-n="0"><b>Nerve damage.</b> Reduced sensation means patients may not feel cuts, blisters, burns, pressure or injuries. Doctors call this peripheral neuropathy.</p><p data-n="1"><b>Poor blood circulation.</b> Narrowing of the arteries reduces oxygen and nutrient supply to the tissues, delaying wound healing.</p><p data-n="2"><b>Infection.</b> Even a small wound can become infected and spread into deeper tissues, including muscles and bones.</p></div>
+  </div>
+  <h3>Common diabetic foot problems</h3>
+  <ul><li>Diabetic foot ulcers</li><li>Infections and abscesses</li><li>Gangrene, which means tissue has died</li><li>Charcot foot (diabetic neuropathic arthropathy), where the bones and joints of the foot weaken and change shape</li></ul>
+  <h3>Can diabetic foot ulcers be prevented?</h3>
+  <p>Yes. Regular foot care and early detection can significantly reduce the risk of serious complications.</p>
+  <div class="try"><h3>Your daily foot check</h3><p>Tick each one as you go.</p>
+    <div class="ticks"><label><input type="checkbox"><span>Inspect both feet, including the soles and between the toes. Use a mirror if needed.</span></label><label><input type="checkbox"><span>Wash your feet and dry them carefully, especially between the toes.</span></label><label><input type="checkbox"><span>Apply moisturiser to dry skin, avoiding the spaces between the toes.</span></label><label><input type="checkbox"><span>Wear comfortable, properly fitting footwear. Never walk barefoot, even indoors.</span></label></div>
+  </div>
+  <h3>Take care with</h3>
+  <ul><li><b>Corns and calluses.</b> Do not cut them yourself. Avoid using blades or chemical corn removers on your feet.</li><li><b>Toenails.</b> Trim them carefully, and seek professional help if you have difficulty.</li><li><b>Regular foot examinations.</b> Attend them, especially if you have numbness, poor circulation or a previous ulcer.</li></ul>
+  <h3>How is it treated?</h3>
+  <p>The goal of diabetic foot treatment is to heal the wound, control infection, restore circulation wherever possible and preserve the limb.</p>
+  <p>Treatment may involve wound care, offloading (taking pressure off the foot), vascular procedures to improve blood flow, or surgical intervention, depending on the condition.</p>
+  <div class="help"><h3>Have your foot checked early if you have diabetes and notice</h3><ul><li>A wound or a sore that is not healing</li><li>Swelling</li><li>Discolouration</li></ul><p>Don't wait for it to become painful. Delays can result in avoidable tissue damage and amputation.</p></div>
+  <div class="end"><h3>Noticed a wound on your foot?</h3><p>Book a consultation for timely assessment and let's work towards healing the wound and preserving your foot.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#cellulitis" aria-label="Next article: Red, swollen, painful skin: could it be cellulitis?"><img src="assets/blog/cellulitis/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Red, swollen, painful skin: could it be cellulitis?</h2><span class="btn">Open article</span></div></a>
+</article>
+
+<article class="post" id="cellulitis" aria-labelledby="t-cellulitis">
+<div class="hero"><img src="assets/blog/cellulitis/15.webp" width="1320" height="880" loading="lazy" alt="3D picture of two lower legs, one of them red and inflamed" data-turn="cellulitis">
+  <div class="hero-in"><a class="back" href="#all">All articles</a><h1 id="t-cellulitis" tabindex="-1">Red, swollen, painful skin: could it be cellulitis?</h1><p class="lead">Cellulitis is a bacterial infection of the skin and the tissues beneath it. It can spread if not treated promptly.</p><div class="row"><button type="button" class="btn go">Start reading</button><span>2 minute read</span></div><p class="tag">Draft text, for the doctor's approval</p></div>
+</div>
+<div class="sheet"><div class="cols"><div class="toc"></div><div class="text">
+  <h3>What is cellulitis?</h3>
+  <p>It commonly affects the legs, feet, arms and face. The affected area becomes red, swollen, warm and painful.</p>
+  <p>Cellulitis is usually treatable with antibiotics. However, severe infections may require hospital admission, intravenous antibiotics (given into a vein) or surgical intervention if an abscess or deeper tissue infection develops.</p>
+  <h3>What causes it?</h3>
+  <p>Cellulitis occurs when bacteria enter through a break in the skin and infect the deeper tissues. Common bacteria include <i>Streptococcus</i> and <i>Staphylococcus aureus</i>. Possible entry points include:</p>
+  <ul><li>Cuts, scratches and wounds</li><li>Insect bites and animal bites</li><li>Cracks between the toes or fungal foot infections</li><li>Surgical wounds</li><li>Skin ulcers and diabetic foot wounds</li><li>Eczema, dermatitis or other skin conditions that damage the skin barrier</li></ul>
+  <h3>Common symptoms</h3>
+  <ul><li>Redness and swelling of the affected area</li><li>Skin that feels warm or hot to touch</li><li>Pain and tenderness</li><li>Increasing tightness of the skin</li><li>Fever, chills or general weakness</li><li>Occasionally, blisters or fluid-filled areas</li></ul>
+  <div class="try"><h3>What are the treatment options?</h3><p>Treatment depends on the severity of infection and whether an underlying abscess or deeper tissue involvement is present.</p>
+    <div class="seg"><button type="button" data-n="0">Antibiotics</button><button type="button" data-n="1">Limb elevation</button><button type="button" data-n="2">Wound care</button><button type="button" data-n="3">Abscess drainage</button><button type="button" data-n="4">Surgical debridement</button><button type="button" data-n="5">Emergency surgery</button></div>
+    <div role="status"><p data-n="0"><b>Antibiotics.</b> Oral antibiotics (tablets) or intravenous antibiotics (into a vein).</p><p data-n="1"><b>Limb elevation.</b> The arm or leg is kept raised.</p><p data-n="2"><b>Wound care.</b> Any wound is cleaned and dressed.</p><p data-n="3"><b>Abscess drainage.</b> If pus has collected, it is let out.</p><p data-n="4"><b>Surgical debridement.</b> Dead or badly infected tissue is removed.</p><p data-n="5"><b>Emergency surgery.</b> This may be needed for a severe, deep infection.</p></div>
+  </div>
+  <p>Most cases can be managed with appropriate medical treatment. When surgical intervention is necessary, timely drainage or debridement can prevent serious complications.</p>
+  <div class="help"><h3>Do not ignore a spreading infection</h3><p>If you have redness, swelling, warmth or pain in your skin, have it assessed before complications develop.</p></div>
+  <div class="end"><h3>Skin red, warm or swollen?</h3><p>Book a consultation for an assessment and let's determine the right treatment before complications develop.</p><div><a class="btn" href="index.html#book">Book appointment</a></div></div>
+</div></div></div>
+<a class="next" href="#gallstones" aria-label="Next article: Gallstones: when to watch, when to operate"><img src="assets/blog/gallstones/15.webp" width="1320" height="880" loading="lazy" alt=""><div><p>Next article</p><h2>Gallstones: when to watch, when to operate</h2><span class="btn">Open article</span></div></a>
+</article>
+</main>
+
+<footer>Concept preview for Dr. Nishi Rampa. Not the live website. These articles are general information and do not replace a medical consultation.</footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)], clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), still=matchMedia('(prefers-reduced-motion:reduce)').matches, swipe=matchMedia('(max-width:1000px)');
+
+/* menu, as on the home page */
+const menu=$('.menu'), nav=$('#nav');
+function openMenu(o){nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.onclick=()=>openMenu(!nav.classList.contains('open'));
+addEventListener('click',e=>{if(!e.target.closest('.menu'))openMenu(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('open')){openMenu(false);menu.focus()}});
+
+/* turning pictures: 31 small frames per organ (10 for the cough), made by render-3d/blog.js.
+   Only the middle frame loads at first; the rest load when a picture is about to be used. */
+const store={}, turns=[], queue=[], small=innerWidth<700, size=small?[880,587]:[1320,880];let running=0, busyLoads=0, recent=[];
+const file=(k,i)=>`assets/blog/${k}/${k=='cough'?i:String(i).padStart(2,'0')}.webp`;
+const asImage=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+const picture=src=>fetch(src).then(r=>r.blob()).then(x=>createImageBitmap(x)).catch(()=>asImage(src)); // decoded away from the page, so turning never stutters
+function pump(){while(busyLoads<2&&queue.length){const [k,i]=queue.shift(),s=store[k];if(!recent.includes(k)){s.im[i]=undefined;continue}busyLoads++;
+  picture(file(k,i)).then(x=>{if(!recent.includes(k)){s.im[i]=undefined;x.close&&x.close();return}s.im[i]=x;turns.forEach(t=>{if(t.k==k)t.last=-1});wake()}).catch(()=>{s.im[i]=undefined}).finally(()=>{busyLoads--;pump()})}}
+function loadAll(k){const n=k=='cough'?10:31;if(still&&n>10)return;
+  if(n>10){recent=['cough',k,...recent.filter(x=>x!=k&&x!='cough')].slice(0,small?2:3); // keep one organ in memory on a phone, two on a computer
+    for(const o in store)if(!recent.includes(o))store[o].im.forEach((x,i,im)=>{if(i!=15&&x){x.close&&x.close();im[i]=undefined}})}else if(!recent.includes(k))recent.unshift(k);
+  const s=store[k]||(store[k]={im:[],n}), next=[];for(const step of [6,3,1])for(let i=0;i<n;i+=step)if(s.im[i]===undefined){s.im[i]=null;next.push([k,i])}
+  queue.unshift(...next);pump()}
+function turner(img){
+  const k=img.dataset.turn, cv=document.createElement('canvas'), n=k=='cough'?10:31, t={k,cv,n,now:n>10?.5:0,to:n>10?.5:0,speed:n>10?.09:.16,last:-1};
+  [cv.width,cv.height]=size;if(img.alt){cv.setAttribute('role','img');cv.setAttribute('aria-label',img.alt)}t.ctx=cv.getContext('2d');
+  const use=()=>{t.ctx.drawImage(img,0,0,...size);img.replaceWith(cv);const s=store[k]||(store[k]={im:[],n});s.im[n>10?15:0]=s.im[n>10?15:0]||img;turns.push(t);t.last=-1;wake()};
+  img.complete&&img.naturalWidth?use():img.addEventListener('load',use,{once:true});img.turn=cv.turn=t;return t;
+}
+function draw(t){
+  const f=t.now*(t.n-1), im=store[t.k].im, a=Math.floor(f), b=Math.min(t.n-1,a+1), key=f.toFixed(2);if(t.last===key)return;t.last=key;
+  if(im[a]&&im[b]){t.ctx.globalAlpha=1;t.ctx.drawImage(im[a],0,0,...size);if(f-a>.02){t.ctx.globalAlpha=f-a;t.ctx.drawImage(im[b],0,0,...size)}return}
+  for(let d=0;d<t.n;d++)for(const j of [Math.round(f)-d,Math.round(f)+d])if(im[j]){t.ctx.globalAlpha=1;t.ctx.drawImage(im[j],0,0,...size);return}
+}
+function step(){running=0;let more=false;for(const t of turns){if(!t.cv.offsetParent&&!t.cv.closest('.iris'))continue;const d=t.to-t.now;if(Math.abs(d)>.002){t.now=still?t.to:t.now+d*t.speed;more=true}else t.now=t.to;draw(t)}if(more)wake()}
+function wake(){if(!running)running=requestAnimationFrame(step)}
+const T=new Map($$('[data-turn]').map(i=>[i.closest('.door,.hero,.cough'),turner(i)]));
+
+/* doors */
+const list=$('#all'), row=$('.doors'), doors=$$('.door');
+const row1=d=>swipe.matches?doors:$$('.door',d.parentNode), chips=$$('.chips button');
+function light(d){row1(d).forEach(x=>{x.classList.toggle('on',x==d);if(x!=d)T.get(x).to=.5});clearTimeout(light.t);if(d)light.t=setTimeout(()=>loadAll(T.get(d).k),swipe.matches?220:60)}
+doors.forEach(d=>{
+  d.addEventListener('pointerenter',e=>{if(!swipe.matches&&e.pointerType=='mouse')light(d)});d.addEventListener('focus',()=>{if(!swipe.matches)light(d)});
+  d.addEventListener('pointermove',e=>{if(swipe.matches||still||!d.classList.contains('on'))return;const r=d.getBoundingClientRect();T.get(d).to=clamp((e.clientX-r.left)/r.width);wake()});
+});
+function swiped(){if(!swipe.matches||list.classList.contains('shut'))return;const mid=innerWidth/2;let best=0,near=1e9;doors.forEach((d,i)=>{const r=d.getBoundingClientRect(),o=(r.left+r.width/2-mid)/r.width;if(Math.abs(o)<near){near=Math.abs(o);best=i}if(!still&&Math.abs(o)<1.3)T.get(d).to=clamp(.5+o*.5)});
+  $('.count').textContent=`${best+1} of ${doors.length}`;chips.forEach((c,i)=>{if(i!=best)return c.removeAttribute('aria-current');if(c.hasAttribute('aria-current'))return;c.setAttribute('aria-current','true');const b=c.parentNode;b.scrollTo({left:c.offsetLeft-b.offsetLeft-(b.clientWidth-c.offsetWidth)/2,behavior:still?'auto':'smooth'})});if(!doors[best].classList.contains('on'))light(doors[best]);wake()}
+row.addEventListener('scroll',swiped,{passive:true});swipe.addEventListener('change',()=>{row.scrollLeft=0;first();swiped()});
+chips.forEach((c,i)=>c.onclick=()=>{const d=doors[i];row.scrollTo({left:d.offsetLeft-row.offsetLeft-(row.clientWidth-d.offsetWidth)/2,behavior:still?'auto':'smooth'})});
+function first(){if(!swipe.matches)$$('.lane').forEach(l=>$$('.door',l).forEach((d,i)=>d.classList.toggle('on',!i)));light(doors[0])}
+
+/* articles: open through a circle that starts where you clicked */
+const posts=Object.fromEntries($$('.post').map(p=>[p.id,p]));let open=null, from=null, back=0, busy=null;
+history.scrollRestoration='manual';
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const r=a.getBoundingClientRect();from=e.detail?[e.clientX,e.clientY]:[r.left+r.width/2,clamp(r.top+r.height/2,0,innerHeight)]});
+function settle(){if(busy){const b=busy;busy=null;b()}}
+function show(first){
+  settle();const next=posts[location.hash.slice(1)]||null, prev=open, at=from||[innerWidth/2,innerHeight/2];from=null;if(next==prev&&!first)return;open=next;
+  document.title=(next?$('h1',next).textContent:'Blog')+' | Dr. Nishi Rampa';
+  const page=y=>{if(prev)prev.classList.remove('open');list.classList.toggle('shut',!!next);scrollTo({top:y,behavior:'instant'});seen()};
+  if(!next){page(back);if(!first&&!still)list.animate([{opacity:0},{opacity:1}],350);swiped();if(!first&&prev){const d=doors.find(d=>d.hash=='#'+prev.id);if(!swipe.matches)light(d);d.focus({preventScroll:true})}return}
+  if(!prev)back=scrollY;
+  const t=T.get($('.hero',next));loadAll(t.k);contents(next);next.classList.add('open');
+  const done=()=>{next.classList.remove('iris');page(0);if(!first)$('h1',next).focus({preventScroll:true})};
+  if(first||still)return done();
+  next.classList.add('iris');t.now=.08;t.to=.5;wake();
+  const R=Math.hypot(Math.max(at[0],innerWidth-at[0]),Math.max(at[1],innerHeight-at[1])), a=next.animate([{clipPath:`circle(0px at ${at[0]}px ${at[1]}px)`},{clipPath:`circle(${R}px at ${at[0]}px ${at[1]}px)`}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)'});
+  busy=()=>{a.onfinish=null;a.cancel();done()};a.onfinish=()=>settle();
+}
+addEventListener('hashchange',()=>show());
+
+/* inside an article: contents, reading line, and the organ that turns as you move or scroll */
+function contents(p){const box=$('.toc',p);if(box.children.length)return;const h=$$('.text>h3,.text>.try h3',p), t=document.createElement('p');t.textContent='In this article';box.append(t);
+  p.marks=h.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.textContent;b.onclick=()=>go(x.closest('.try')||x);box.append(b);return [x,b]})}
+const go=e=>e.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+$$('.go').forEach(b=>b.onclick=()=>go($('.text>*',b.closest('.post'))));
+function seen(){
+  const y=scrollY,H=innerHeight;document.documentElement.style.setProperty('--read',open?clamp(y/(document.documentElement.scrollHeight-H||1)):0);if(!open||busy)return;
+  const hero=$('.hero',open);if(y<H&&!still){hero.style.setProperty('--in',clamp(y/H));T.get(hero).to=clamp(.5+y/H*.5);wake()}
+  let now=null;for(const m of open.marks||[])if(m[0].getBoundingClientRect().top<H*.4)now=m;(open.marks||[]).forEach(m=>m==now?m[1].setAttribute('aria-current','true'):m[1].removeAttribute('aria-current'));
+}
+addEventListener('scroll',()=>requestAnimationFrame(seen),{passive:true});addEventListener('resize',()=>{swiped();seen()});
+if(!still)addEventListener('pointermove',e=>{if(open&&!busy&&e.pointerType=='mouse'&&scrollY<innerHeight*.6){T.get($('.hero',open)).to=clamp(e.clientX/innerWidth);wake()}});
+
+/* things to try */
+function choose(box,b){$$('.seg button',box).forEach(x=>x.setAttribute('aria-pressed',x==b));$$('p[data-n]',box).forEach(p=>p.classList.toggle('away',p.dataset.n!=b.dataset.n))}
+$$('.q').forEach(q=>{const why=$('.why',q), s=document.createElement('span'), text=why.innerHTML.replace(/<b>.*?<\/b>/,'');why.textContent='';why.append(s);
+  $$('button',q).forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('button',q).forEach(x=>x.setAttribute('aria-pressed',x==b));s.innerHTML=`<b>${b.textContent==q.dataset.a?'Yes':'Not quite'}, this is ${q.dataset.a.toLowerCase()}.</b>${text}`;why.classList.add('shown')}})});
+$$('.try:not(.match)').forEach(box=>{const bs=$$('.seg button[data-n]',box);if(!bs.length)return;
+  const t=T.get(box);
+  const pick=b=>{choose(box,b);if(t){t.to=+b.dataset.n;loadAll('cough');wake()}};
+  bs.forEach(b=>b.onclick=()=>pick(b));pick(t?bs[1]:bs[0])});
+$$('.match').forEach(box=>{const three=$('.three',box.parentNode);$$('button',box).forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('button',box).forEach(x=>x.setAttribute('aria-pressed',x==b));$('.said',box).textContent=b.dataset.say;three.classList.add('picked');$$('section',three).forEach(s=>s.classList.toggle('hit',b.dataset.hit.includes(s.dataset.k)))}})});
+
+show(true);if(!open)setTimeout(first,still?0:350);
+</script>
+</body>
+</html>

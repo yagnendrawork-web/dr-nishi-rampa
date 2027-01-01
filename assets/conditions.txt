@@ -1,0 +1,176 @@
+[gallbladder]
+Button: Gallbladder stones
+Name: Gallbladder stones
+Where: Upper right belly, under the ribs
+What it is: Hard deposits that form inside the gallbladder, a small pouch under the liver. Many people have them without knowing.
+Common signs:
+- Pain in the upper right or upper middle of the belly
+- Pain that often comes after a meal
+- Feeling sick or vomiting
+How it is treated: Stones that cause no trouble are often only watched. If they cause pain or infection, the gallbladder is usually removed, most often by keyhole surgery.
+Note: Get urgent care for this pain with fever, or if the eyes or skin turn yellow.
+Full article: attacks, recovery and food > blog.html#gallstones
+
+
+[appendicitis]
+Button: Appendicitis
+Name: Appendicitis
+Where: Lower right side of the belly
+What it is: Inflammation of the appendix, a small tube on the large bowel. Often called “24 hours pain”.
+Common signs:
+- Pain that starts near the navel and moves to the lower right side
+- Loss of appetite, nausea or fever
+How it is treated: Usually an operation to remove the appendix, often by keyhole surgery, best done within 24 to 48 hours of the first symptoms. Mild cases may be treated with antibiotics first, but it often comes back.
+Note: Do not wait. See a doctor the same day.
+Link: See why early matters > #early
+Full article: antibiotics or surgery? > blog.html#appendicitis
+
+
+[hernia]
+Button: Hernia
+Name: Hernia
+Where: Usually the groin or near the navel
+What it is: Tissue or bowel pushes through a weak spot in the muscle wall: in the groin, near the navel, or through an old surgery scar.
+Common signs:
+- A bulge in the groin or belly
+- It shows more when you stand, cough or lift
+- A dull ache or dragging feeling
+How it is treated: Adult hernias do not usually close on their own. Keyhole or open surgery closes the weak spot, often with a supporting mesh.
+Note: Get urgent care if the bulge turns hard or very painful, cannot be pushed back, or comes with vomiting.
+Full article: when to wait, repairs compared > blog.html#hernia
+
+
+[piles]
+Button: Piles
+Name: Piles (haemorrhoids)
+Where: Back passage, between the buttocks
+What it is: Swollen blood vessels in or around the anus.
+Common signs:
+- Bright red bleeding while passing stool
+- Itching
+- A soft lump
+How it is treated: Early piles often settle with more fibre, fluids and medicines. Larger or repeatedly bleeding piles may need a clinic procedure or an operation.
+Note: Always have bleeding checked. Piles are not the only cause.
+Full article: how to tell piles, fissure, fistula apart > blog.html#piles
+
+
+[fissure]
+Button: Fissure
+Name: Anal fissure
+Where: Back passage, between the buttocks
+What it is: A small tear in the lining of the anus, often caused by passing hard stool.
+Common signs:
+- Sharp pain while passing stool
+- Pain that continues afterwards
+- Sometimes a streak of blood
+How it is treated: Many heal with softer stools, warm baths and ointments. A small operation is considered if the tear does not heal.
+Full article: how to tell piles, fissure, fistula apart > blog.html#piles
+
+
+[fistula]
+Button: Fistula
+Name: Anal fistula
+Where: Back passage, between the buttocks
+What it is: A narrow tunnel between the anal canal and the skin nearby. It often follows an abscess, which is a collection of pus.
+Common signs:
+- Discharge near the anus that keeps coming back
+- Swelling near the anus
+- Pain near the anus
+How it is treated: It usually needs an operation. The type depends on the path of the tunnel, which the doctor checks first.
+Full article: how to tell piles, fissure, fistula apart > blog.html#piles
+
+
+[breast]
+Button: Breast lumps
+Name: Breast lumps
+Where: Breast
+What it is: A lump or thickened area in the breast. Many are not cancer.
+Common signs:
+- A new lump in the breast or underarm
+- A change in the skin or shape
+- Discharge from the nipple
+How it is treated: An examination, then a scan, and a needle biopsy if needed. Some lumps are only watched, and others are removed by surgery.
+Note: Every new lump should be examined.
+
+
+[lumps]
+Button: Lumps and bumps
+Name: Lumps and bumps
+Where: Anywhere. Shown on the upper arm
+Draft: Shortened from Dr. Nishi's text, for her approval
+What it is: A swelling in or under the skin, such as a lipoma (soft fatty tissue) or a cyst. Many are harmless.
+Common signs:
+- A soft, painless lump under the skin
+- A round lump with a small opening
+- Redness, warmth or pain if it is infected
+How it is treated: An examination comes first, to find the cause. Small lumps can often be removed under local anaesthesia. Larger or deeper ones may need general anaesthesia.
+Note: Have any new or growing lump checked, even if painless. Get urgent care if it is suddenly very painful, red or hot, or comes with fever.
+
+
+[circumcision]
+Button: Circumcision
+Name: Circumcision
+What it is: A surgical procedure to remove the foreskin, the skin covering the head of the penis. It may be done for medical reasons, or for personal, cultural or religious preferences.
+Signs title: Symptoms you should not ignore
+- Difficulty or inability to retract the foreskin
+- Pain during erections or while passing urine
+- Recurrent redness, swelling, discharge or bleeding
+How it is treated: Not every tight foreskin requires surgery. The decision depends on symptoms, age, examination findings and response to non-surgical treatment.
+Note: Get urgent medical attention if a pulled-back foreskin is trapped and cannot be brought forward. Never force it.
+Full article: when it is needed, all symptoms > blog.html#circumcision
+
+
+[ulcers]
+Button: Ulcers
+Name: Skin ulcers and non-healing wounds
+What it is: Open sores that develop when the skin and the tissues under it are damaged. Causes include injury, poor blood circulation, prolonged pressure, infection and sometimes cancer.
+Signs title: See a surgeon if a wound
+- Does not heal despite regular wound care
+- Is increasing in size, depth or pain
+- Has a foul smell, or blackened tissue
+- Bleeds easily or has raised, thickened edges
+How it is treated: Some heal with regular wound care. Others need specialised treatment, such as removing dead tissue, compression bandages, a skin graft or other surgery.
+Note: Early evaluation improves the chances of healing.
+Full article: types of ulcer, all treatments > blog.html#ulcers
+
+
+[foot]
+Button: Diabetic foot
+Name: Diabetic foot
+Where: Foot
+What it is: Diabetes can damage nerves and reduce blood circulation. A small wound on the foot may not be felt, and can become a serious problem without being noticed.
+Signs title: What to look for
+- A wound or sore that does not heal
+- Swelling or discolouration
+- Numbness in the feet
+How it is treated: The goal is to heal the wound, control infection, restore circulation wherever possible and preserve the limb. This may need wound care, taking pressure off the foot, or surgery.
+Note: Do not wait for it to become painful. Delays can result in avoidable tissue damage and amputation.
+Full article: why it happens, daily foot check > blog.html#foot
+
+
+[cellulitis]
+Button: Cellulitis
+Name: Cellulitis
+Where: Often the lower leg
+What it is: A bacterial infection of the skin and the tissues beneath it. Bacteria enter through a break in the skin, such as a cut, an insect bite or a crack between the toes.
+Common signs:
+- Redness and swelling
+- Skin that feels warm, tight and painful
+- Fever, chills or general weakness
+How it is treated: Usually with antibiotics. Severe infections may require hospital admission, or surgery if an abscess or deeper infection develops.
+Note: Do not ignore a spreading infection. It needs prompt treatment.
+Full article: causes and all treatments > blog.html#cellulitis
+
+
+[pilonidal]
+Button: Pilonidal sinus
+Name: Pilonidal sinus
+Where: Top of the cleft between the buttocks, over the tailbone
+What it is: A small tunnel or cavity in the skin near the tailbone. It commonly occurs when loose hairs penetrate the skin and trigger inflammation or infection.
+Common signs:
+- Small pits or openings near the tailbone
+- Pain while sitting, or swelling in the cleft
+- Discharge of pus or blood that keeps returning
+How it is treated: An abscess is drained. The sinus itself may need hair management, a small procedure, or larger surgery, depending on the disease.
+Note: Do not keep treating it as a simple boil. Have it assessed.
+Full article: labelled picture, all treatments > blog.html#pilonidal
