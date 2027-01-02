@@ -35,9 +35,7 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .btn.alt{background:#fff;color:var(--deep)}
 :focus-visible{outline:3px solid #e0a23b;outline-offset:2px}
 /* how laparoscopy works: --len is the scroll distance while pinned */
-#how{position:relative;padding:0;height:calc(100vh + var(--len));height:calc(100svh + var(--len));--gap:50vh;--len:calc(6*var(--gap));background:#061718;color:#e4f2ef}
-/* phones: the browser itself stops at each step. Computers: see "one scroll, one step" in the script */
-.at{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}html.snap{scroll-snap-type:y proximity}.snap .trio{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:90px}html.held{overflow:hidden;scrollbar-gutter:stable}
+#how{position:relative;padding:0;height:calc(100vh + var(--len));height:calc(100svh + var(--len));--len:250vh;background:#061718;color:#e4f2ef}
 .how{position:sticky;top:0;height:100vh;height:100svh;max-width:1500px;margin:auto;overflow:hidden;padding:calc(var(--bar,82px) + 28px) 5vw 30px;display:grid;grid-template:"head skip" auto "abd mon" auto "abd text" minmax(0,1fr)/1.75fr 1fr;gap:1.4rem 2.5rem}
 .how h2{color:#fff;margin:0 0 .4rem}.how .tag{color:#8fd0c6}.how-head{grid-area:head;z-index:1}.how .skip{grid-area:skip;justify-self:end;align-self:start;z-index:1}
 .how-abd{grid-area:abd;position:relative;min-height:0;margin:-3rem -1rem 0 -5vw;container-type:size}
@@ -146,10 +144,10 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .info .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--mint);color:var(--deep);cursor:pointer;display:grid;place-items:center}.info .x:hover{background:#b3dcd3}
 /* seen early, seen late: photos load only after a tap */
 .side{font-size:clamp(1.6rem,3vw,2.3rem);margin-top:2.6rem;padding-bottom:.9rem;border-bottom:1px solid #cfd8d5}
-.line{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1.2rem 2rem;padding:2rem 0;border-bottom:1px solid #cfd8d5}.line:has(+.act){border:0}
-.line h4{font:400 clamp(1.5rem,2.2vw,1.8rem)/1.15 var(--h);color:var(--deep);margin-bottom:.6rem}.line-name p{font-size:1rem;line-height:1.5}.line-name .tag{margin-top:.6rem;font-size:.8rem}
+.stage-row{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1.2rem 2rem;padding:2rem 0;border-bottom:1px solid #cfd8d5}.stage-row:has(+.act){border:0}
+.stage-row h4{font:400 clamp(1.5rem,2.2vw,1.8rem)/1.15 var(--h);color:var(--deep);margin-bottom:.6rem}.stage-name p{font-size:1rem;line-height:1.5}.stage-name .tag{margin-top:.6rem;font-size:.8rem}
 .stages{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-@media(max-width:1000px){.line{grid-template-columns:minmax(0,1fr)}.line-name p{max-width:60ch}}
+@media(max-width:1000px){.stage-row{grid-template-columns:minmax(0,1fr)}.stage-name p{max-width:60ch}}
 @media(max-width:760px){.stages{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6vw;margin:0 -6vw;padding:.4rem 6vw 1rem;scrollbar-width:none}.stages .stage-card{flex:0 0 86%;scroll-snap-align:start}}
 .veil:not([data-src]){background:radial-gradient(60% 70% at 35% 45%,#c98a6b,transparent),radial-gradient(50% 60% at 75% 65%,#b9a06a,transparent),#b98a80}
 .stage-card{background:#fff;border-radius:26px;padding:1rem 1rem 1.6rem;box-shadow:0 -10px 40px rgba(11,59,60,.08)}
@@ -205,6 +203,7 @@ footer{padding-bottom:6rem}}
 @media(min-width:761px) and (max-width:920px){nav{gap:.85rem}header b{font-size:1.05rem}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){.who h1{font-size:min(6vw,13vh)}.who h1 span{display:inline}.who .role{margin-top:.5rem;font-size:1.1rem}.who .quals{margin:0 0 .8rem;font-size:.95rem}.hint .cue{margin-top:.3rem}.cue i{height:32px;width:22px}}
 </style>
+<link rel="stylesheet" href="assets/marks.css">
 </head>
 <body>
 <header class="short"><div class="pill"></div><div class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><b>Dr. Nishi Rampa</b></div><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#conditions">Treatments</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="blog.html">Blog</a><a href="#visit">Visit</a></nav><a class="btn" href="#book">Book</a></header>
@@ -226,7 +225,7 @@ footer{padding-bottom:6rem}}
 </div></section>
 
 <section id="how"><div class="how">
-  <div class="how-head"><h2>How laparoscopy works</h2><p class="tag">Example: gallbladder removal</p></div>
+  <div class="how-head"><h2>How <span class="u">laparoscopy</span> works</h2><p class="tag">Example: gallbladder removal</p></div>
   <button class="btn alt skip">Skip animation</button>
   <div class="how-abd"><canvas width="1080" height="720" role="img" aria-label="Side view of an abdomen during keyhole surgery, cut away to show the organs and instruments inside"></canvas><span class="how-note">Simplified 3D illustration</span></div>
   <div class="how-mon"><div><canvas width="800" height="450" role="img" aria-label="Monitor showing what the camera sees inside the abdomen"></canvas><p>Switches on at step 4</p></div><span>Camera view<i></i></span></div>
@@ -240,7 +239,7 @@ footer{padding-bottom:6rem}}
 </div>
 
 <section id="conditions" class="dark"><div class="wrap">
-  <div class="cond-head"><h2>What she treats</h2></div>
+  <div class="cond-head"><h2>What she <span class="u">treats</span></h2></div>
   <div class="groups" role="group" aria-label="Choose a type of treatment"><button type="button" data-g="lap" aria-pressed="true">Laparoscopic<span> surgery</span></button><button type="button" data-g="gen" aria-pressed="false">General<span> surgery</span></button><button type="button" data-g="foot" aria-pressed="false">Foot and leg<span> care</span></button><button type="button" data-g="proct" aria-pressed="false">Proctology</button></div>
   <div class="tabs" role="group" aria-label="Choose a condition"><button type="button" id="c-gallbladder" data-c="gallbladder" data-g="lap" aria-pressed="false">Gallbladder stones</button><button type="button" id="c-appendicitis" data-c="appendicitis" data-g="lap" aria-pressed="false">Appendicitis</button><button type="button" id="c-hernia" data-c="hernia" data-g="lap" aria-pressed="false">Hernia</button><button type="button" id="c-lumps" data-c="lumps" data-g="gen" aria-pressed="false" hidden>Lumps and bumps</button><button type="button" id="c-breast" data-c="breast" data-g="gen" aria-pressed="false" hidden>Breast lumps</button><button type="button" id="c-circumcision" data-c="circumcision" data-g="gen" aria-pressed="false" hidden>Circumcision</button><button type="button" id="c-ulcers" data-c="ulcers" data-g="gen" aria-pressed="false" hidden>Ulcers</button><button type="button" id="c-foot" data-c="foot" data-g="foot" aria-pressed="false" hidden>Diabetic foot</button><button type="button" id="c-cellulitis" data-c="cellulitis" data-g="foot" aria-pressed="false" hidden>Cellulitis</button><button type="button" id="c-piles" data-c="piles" data-g="proct" aria-pressed="false" hidden>Piles</button><button type="button" id="c-fissure" data-c="fissure" data-g="proct" aria-pressed="false" hidden>Fissure</button><button type="button" id="c-fistula" data-c="fistula" data-g="proct" aria-pressed="false" hidden>Fistula</button><button type="button" id="c-pilonidal" data-c="pilonidal" data-g="proct" aria-pressed="false" hidden>Pilonidal sinus</button></div>
   <div class="body3d"><img class="poster" src="assets/body/poster.webp" width="900" height="1600" loading="lazy" alt=""><canvas role="img" aria-label="3D model of the body with the organs inside"></canvas>
@@ -251,69 +250,69 @@ footer{padding-bottom:6rem}}
 </div></section>
 
 <section id="early"><div class="wrap">
-  <h2>Don't wait for the pain to get worse</h2>
-  <p style="max-width:62ch">When a problem is treated early, surgery is usually simpler. Left longer, both the surgery and the recovery can become harder.</p>
-  <h3 class="side">Early and late presentation</h3>
+  <h2><span class="u">Don&#39;t wait</span> for the pain to get worse</h2>
+  <p style="max-width:62ch">When a problem is treated early, <span class="hl">surgery is usually simpler</span>. Left longer, both the surgery and the recovery can become harder.</p>
+  <h3 class="side"><span class="hl">Early</span> and <span class="hl hot">late</span> presentation</h3>
   
-  <div class="line">
-    <div class="line-name"><h4>Appendicitis</h4><p>Often called “24 hours pain”. Surgery is best done within 24 to 48 hours of the first symptoms.</p></div>
+  <div class="stage-row">
+    <div class="stage-name"><h4><span class="hl">Appendicitis</span></h4><p>Often called “24 hours pain”. Surgery is best done within <span class="hl">24 to 48 hours</span> of the first symptoms.</p></div>
     <div class="stages" role="group" aria-label="Appendicitis: seen early and seen late" tabindex="0">
       <article class="stage-card">
         <div class="veil" data-src="assets/appendix-early.webp" data-alt="Keyhole surgery view of an appendix with early acute appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRuwCAABXRUJQVlA4WAoAAAAwAAAAPwAAJwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIUAAAAAFHIBZM/KXXlUNEZANGsW21IQ7yLTwLPw5+UUAxABJSHKD9rbOJ6P8EfD2cWNcerlS/U0HVGRAq6iVHIZ5i/7eAUFFTQdU5XKl+fz2cWNcGVlA4IKYAAAAQCACdASpAACgAPrlOm0u8qCKhurZsA5AXCWMAt3RRhFko1Izt5dgyTHVxuhTA8yFpAjvFDJOO6n5m9SdRv3sP93yxqxizpTfAAPx7dvmt9RArxe1syf28n7xgUnZWwV1T9jdQhzC5G5bgkCcwjW1O9g+FCFeNj3uB0gg8FPR6+MpNxdIlNAEx+DrdypRe4Fia7ArcDpMo+7eGdoLYFRJfTREYPQAA)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
-        <b class="when">Seen early</b><h5>Early acute appendicitis</h5><p>Within 24 to 48 hours of the first pain.</p><ul><li>Inflammation is mostly limited to the appendix</li><li>Surgery is usually simpler</li><li>Recovery is usually faster</li></ul>
+        <b class="when pop">Seen early</b><h5>Early acute appendicitis</h5><p>Within 24 to 48 hours of the first pain.</p><ul><li>Inflammation is mostly limited to the appendix</li><li>Surgery is usually simpler</li><li>Recovery is usually faster</li></ul>
       </article>
       <article class="stage-card late">
         <div class="veil" data-src="assets/appendix-late.webp" data-alt="Keyhole surgery view of a dark, swollen appendix with gangrenous appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwCQCdASpAACgAPulipk2pJaOiMrSeYSAdCUAWf2p7C77Iju+nDxldaKjmRvTGz8RE5UtZafm+AhjBzBbZOGXunwjPZZlJm/SQcsDmtD3D4pe8WCAAuuxJ1wgZ2jc2rEpLkU36prJI2h1LyuGVao0NIuqPTKWyUkqqSNrG4foQmHURmEpkszHkjBVLrFl1Sh+/2YkSOz8NrdVo5ZTm70QX1dkOJA6yAeYAxf2vAn1IXFhi06F3i4OM19oWY3tOQJ6KlRT1L74jnGEAAAA=)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
-        <b class="when">Seen late</b><h5>Gangrenous appendicitis</h5><p>After waiting longer. Part of the appendix has lost its blood supply.</p><ul><li>More infection, sometimes with pus or a mass</li><li>Surgery is more complex</li><li>Recovery usually takes longer</li></ul>
+        <b class="when pop">Seen late</b><h5>Gangrenous appendicitis</h5><p>After waiting longer. Part of the appendix has lost its blood supply.</p><ul><li>More infection, sometimes with pus or a mass</li><li>Surgery is more complex</li><li>Recovery usually takes longer</li></ul>
       </article>
     </div>
   </div>
-  <div class="line" id="early-gallbladder">
-    <div class="line-name"><h4>Gallstone disease</h4><p>Stones can start with mild attacks of pain. Treatment usually becomes harder the longer it is left.</p><p class="tag">Draft text, for the doctor's approval</p><a class="more" href="blog.html#gallstones">Read about gallstones</a></div>
+  <div class="stage-row" id="early-gallbladder">
+    <div class="stage-name"><h4><span class="hl">Gallstone disease</span></h4><p>Stones can start with mild attacks of pain. Treatment usually becomes harder the longer it is left.</p><p class="tag">Draft text, for the doctor's approval</p><a class="more" href="blog.html#gallstones">Read about gallstones</a></div>
     <div class="stages" role="group" aria-label="Gallstone disease: seen early and seen late" tabindex="0">
       <article class="stage-card">
         <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-        <b class="when">Seen early</b><h5>Symptomatic gallstone disease</h5><p>Mild, early symptoms: the stones are causing attacks of pain.</p><ul><li>Pain in the upper right of the belly that comes and goes, often after a meal</li><li>Surgery can usually be planned ahead</li></ul>
+        <b class="when pop">Seen early</b><h5>Symptomatic gallstone disease</h5><p>Mild, early symptoms: the stones are causing attacks of pain.</p><ul><li>Pain in the upper right of the belly that comes and goes, often after a meal</li><li>Surgery can usually be planned ahead</li></ul>
       </article>
       <article class="stage-card late">
         <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-        <b class="when">Seen late</b><h5>Gallbladder mass formation</h5><p>The inflamed gallbladder and the tissue around it stick together and form a lump.</p><ul><li>A tender lump may be felt on the upper right side</li><li>Needs hospital care, and surgery is more complex</li></ul>
+        <b class="when pop">Seen late</b><h5>Gallbladder mass formation</h5><p>The inflamed gallbladder and the tissue around it stick together and form a lump.</p><ul><li>A tender lump may be felt on the upper right side</li><li>Needs hospital care, and surgery is more complex</li></ul>
       </article>
     </div>
   </div>
-  <div class="line">
-    <div class="line-name"><h4>Acute calculous cholecystitis</h4><p>A gallbladder that is inflamed because a stone is stuck.</p><p class="tag">Draft text, for the doctor's approval</p></div>
+  <div class="stage-row">
+    <div class="stage-name"><h4><span class="hl">Acute calculous cholecystitis</span></h4><p>A gallbladder that is inflamed because a stone is stuck.</p><p class="tag">Draft text, for the doctor's approval</p></div>
     <div class="stages" role="group" aria-label="Acute calculous cholecystitis: seen early and seen late" tabindex="0">
       <article class="stage-card">
         <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-        <b class="when">Seen early</b><h5>Early inflammation</h5><p>The gallbladder has just become inflamed.</p><ul><li>Steady pain, often with fever or vomiting</li><li>Needs hospital care, and often early keyhole surgery</li></ul>
+        <b class="when pop">Seen early</b><h5>Early inflammation</h5><p>The gallbladder has just become inflamed.</p><ul><li>Steady pain, often with fever or vomiting</li><li>Needs hospital care, and often early keyhole surgery</li></ul>
       </article>
       <article class="stage-card late">
         <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-        <b class="when">Seen late</b><h5>Late inflammation</h5><p>The inflammation has gone on for longer before treatment.</p><ul><li>More swelling and scarring around the gallbladder</li><li>Surgery is more complex, and recovery can take longer</li></ul>
+        <b class="when pop">Seen late</b><h5>Late inflammation</h5><p>The inflammation has gone on for longer before treatment.</p><ul><li>More swelling and scarring around the gallbladder</li><li>Surgery is more complex, and recovery can take longer</li></ul>
       </article>
     </div>
   </div>
-  <div class="act"><div><h3>See a doctor the same day</h3><ul><li>Pain that starts near the navel and moves to the lower right side</li><li>Belly pain that keeps getting worse, or hurts more when you move or cough</li><li>Belly pain with fever, vomiting or loss of appetite</li><li>Pain in the upper right side of the belly with fever, or yellow eyes or skin</li></ul></div>
-  <div><h3>Go to an emergency department</h3><p>If the pain is severe, the belly feels hard, or the person is faint or confused, do not wait for an appointment.</p></div>
+  <div class="act"><div><h3>See a doctor the <span class="u">same day</span></h3><ul><li>Pain that starts near the navel and moves to the lower right side</li><li>Belly pain that keeps getting worse, or hurts more when you move or cough</li><li>Belly pain with fever, vomiting or loss of appetite</li><li>Pain in the upper right side of the belly with fever, or yellow eyes or skin</li></ul></div>
+  <div><h3>Go to an <span class="u">emergency department</span></h3><p>If the pain is severe, the belly feels hard, or the person is faint or confused, do not wait for an appointment.</p></div>
   <p style="grid-column:1/-1">The same is true for hernias and new lumps: an early check usually leaves more options.<br><a class="btn" href="#book">Book a visit</a></p></div>
 </div></section>
 
-<section id="about"><div class="wrap explore"><div><h2>About Dr. Nishi</h2>
-  <p>Dr. Nishi Rampa is a General and Laparoscopic Surgeon with a special interest in minimally invasive and gastrointestinal surgery. She is committed to providing evidence-based, safe and compassionate surgical care, combining clinical expertise with a patient-centred approach.</p><br>
-  <p>She believes in understanding each patient's concerns, explaining treatment options clearly and delivering personalised care with an emphasis on surgical precision, patient safety and the best possible outcomes.</p><br>
+<section id="about"><div class="wrap explore"><div><h2>About <span class="u">Dr. Nishi</span></h2>
+  <p>Dr. Nishi Rampa is a General and Laparoscopic Surgeon with a special interest in minimally invasive and gastrointestinal surgery. She is committed to providing <span class="hl">evidence-based, safe and compassionate</span> surgical care, combining clinical expertise with a patient-centred approach.</p><br>
+  <p>She believes in understanding each patient's concerns, <span class="hl">explaining treatment options clearly</span> and delivering personalised care with an emphasis on surgical precision, patient safety and the best possible outcomes.</p><br>
   <p><b>MS General Surgery · FMAS · FALS (Hernia)</b><br>Registration number: APMC/FMR/102454</p></div>
   <img src="assets/about.webp" width="1100" height="1330" loading="lazy" decoding="async" alt="Dr. Nishi Rampa" class="portrait">
   <div class="theatre"><img src="assets/service2.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="Dr. Nishi preparing for an operation"><img src="assets/service4.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="Dr. Nishi working at a surgical console"></div>
 </div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap"><h2>Questions</h2>
+<section id="faq" style="padding-top:0"><div class="wrap"><h2><span class="u">Questions</span></h2>
   <details><summary>What should I bring to my visit?</summary><p>Earlier reports, scans and a list of your current medicines.</p></details>
   <details><summary>Is every case suitable for laparoscopy?</summary><p>No. The doctor advises what is suitable after an examination.</p></details>
   <details><summary>When can I return to normal activity?</summary><p>It depends on the procedure and your health. The doctor will explain your case.</p></details>
 </div></section>
 
-<section id="visit" style="background:var(--mint)"><div class="wrap"><h2>Visit</h2>
+<section id="visit" style="background:var(--mint)"><div class="wrap"><h2><span class="u">Visit</span></h2>
   
   <div class="facts"><p><b>GVK Prime Clinics</b><br>1st floor, Door No 1, 69/16, MVP Sector 3, Rythu Bazar Road, MVP Colony, Visakhapatnam, Andhra Pradesh 530017</p>
   <p><b>Consultation hours</b><br>Monday to Saturday, 6 to 8 PM<br>Sunday, 10 AM to 2 PM</p>
@@ -321,7 +320,7 @@ footer{padding-bottom:6rem}}
   <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=GVK%20Prime%20Clinics%2C%20MVP%20Colony%2C%20Visakhapatnam%20530017" target="_blank" rel="noopener">Open in Google Maps</a>
 </div></section>
 
-<section id="book"><div class="wrap"><h2>Request an appointment</h2>
+<section id="book"><div class="wrap"><h2>Request an <span class="u">appointment</span></h2>
   <form id="f">
     <b>Day</b><div class="chips" id="days"></div>
     <b>Time <span class="tag">(sample slots)</span></b><div class="chips" id="times"></div>
@@ -395,9 +394,7 @@ if(still){
   async function loadAll(){const q=[];for(const n of [8,4,2,1])for(let i=0;i<N;i++)if(i%n==0&&!(n<8&&i%(n*2)==0)){q.push(['a',i]);if(i>=cam0&&i<=cam1)q.push(['m',i])}q.push(['a',N-1]);await Promise.all([...Array(6)].map(async()=>{while(q.length)await load(...q.shift())}))}
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loadAll()}},{rootMargin:'70% 0px'}).observe(how);
   function show(k,i){for(let d=0;d<N;d++)for(const j of [i-d,i+d])if(pics[k][j]){if(shown[k]!==j){shown[k]=j;ctx[k].drawImage(pics[k][j],0,0,ctx[k].canvas.width,ctx[k].canvas.height)}return}}
-  // where each step comes to rest, and the frame for any scroll position between two steps
-  const rest=[.9,1.9,2.92,3.92,4.9,5.7,7], stop=rest.map(frameAt), gap=()=>(how.offsetHeight-$('.how').offsetHeight)/6, at=i=>Math.round(how.offsetTop+i*gap());
-  const goal=()=>{const p=(scrollY-how.offsetTop)/gap();if(p<0)return how.offsetTop-scrollY<innerHeight*.35?stop[0]:0;const i=Math.min(5,Math.floor(p));return stop[i]+(stop[i+1]-stop[i])*Math.min(1,p-i)};
+  const goal=()=>clamp((scrollY-how.offsetTop)/(how.offsetHeight-$('.how').offsetHeight))*(N-1);
   let before=0;
   function step(t=performance.now()){
     const k=clamp((t-before)/16.7,.3,3);before=t;const to=goal(), r=how.getBoundingClientRect(), far=to-now;
@@ -406,36 +403,12 @@ if(still){
     const s=moment(now/(N-1)), f=Math.round(now);show('a',f);show('m',clamp(f,cam0,cam1));
     $('.how-mon').style.setProperty('--lit',(ease(s,3.55,3.8)-ease(s,6.02,6.18)).toFixed(3));
     $('.how-mon p').textContent=s<5?'Switches on at step 4':'Camera removed';
-    bars.forEach((b,i)=>b.style.setProperty('--f',clamp((s-i)/(Math.min(rest[i],i+1)-i))));$('.bars').setAttribute('aria-valuenow',Math.min(7,Math.floor(s)+1));
+    bars.forEach((b,i)=>b.style.setProperty('--f',clamp(s-i)));$('.bars').setAttribute('aria-valuenow',Math.min(7,Math.floor(s)+1));
     caps.forEach((c,i)=>c.style.opacity=(i?ease(s,i,i+.07):1)*(i<6?1-ease(s,i+.93,i+1):1));
     running=now!=to&&requestAnimationFrame(step);
   }
   function wake(force){if(!running&&(force===1||goal()!=now))running=requestAnimationFrame(step)}
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);step();
-  /* one scroll, one step. With a mouse or trackpad the page is held while the animation is on screen, and each scroll plays one step.
-     Before step 1 or after step 7 the page is let go. Phones use scroll snapping instead (.at). */
-  if(matchMedia('(hover:none) and (pointer:coarse)').matches){for(let i=0;i<7;i++){const a=document.createElement('i');a.className='at';a.style.top=`calc(${i}*var(--gap))`;how.append(a)}document.documentElement.classList.add('snap')}
-  else{
-    const root=document.documentElement;let held=-1,busy=0,lastWheel=-1e9,lastKey=-1e9,seen=[],lastY=scrollY,tw=0,y0=0;
-    const glide=(y,ms,done)=>{cancelAnimationFrame(tw);const a=scrollY,t=performance.now();busy=1;const f=n=>{const p=clamp((n-t)/ms),e=p<.5?4*p*p*p:1-(2-2*p)**3/2;scrollTo({top:a+(y-a)*e,behavior:'instant'});if(p<1)tw=requestAnimationFrame(f);else{busy=0;done&&done()}};tw=requestAnimationFrame(f)};
-    const hold=i=>{held=i;root.classList.add('held');glide(at(i),Math.abs(at(i)-scrollY)<4?60:420)};
-    const free=()=>{held=-1;cancelAnimationFrame(tw);busy=0;root.classList.remove('held');lastY=scrollY};
-    const leave=y=>{held=9;glide(y,700,function off(){if(performance.now()-lastWheel<120)return setTimeout(off,60);free();lastWheel=-1e9})}; // wait until the same push of the wheel has died away
-    const move=d=>{if(busy||held==9)return;const i=held+d;if(i<0)leave(at(0)-innerHeight);else if(i>6)leave(how.offsetTop+how.offsetHeight-100);else{held=i;glide(at(i),850)}};
-    // a trackpad keeps sending movement after the fingers leave: only a pause, or a clearly stronger push, counts as a new scroll
-    const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-    addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const t=e.timeStamp,d=Math.abs(e.deltaY)*(e.deltaMode==1?33:1),was=seen.at(-1)||0,quiet=t-lastWheel>450||t-lastWheel>170&&(d>was*1.3||d>=50&&d==was);lastWheel=t;if(quiet)seen=[];seen.push(d);if(seen.length>12)seen.shift();
-      if(held<0||e.target.closest('nav'))return;if(e.cancelable)e.preventDefault();
-      const fresh=quiet||seen.length>7&&d>24&&avg(seen.slice(-3))>avg(seen.slice(0,-3))*1.5||seen.length>7&&d>=50&&seen.every(x=>x==d);
-      if(fresh&&!busy){move(Math.sign(e.deltaY));seen=[d]}},{passive:false});
-    addEventListener('keydown',e=>{const k=e.key,on=e.target.closest('button,a,input,textarea,select,summary');if(/^(Arrow|Page| )/.test(k))lastKey=performance.now();if(held<0||e.ctrlKey||e.metaKey||e.altKey)return;
-      const d=k=='ArrowDown'||k=='PageDown'||k==' '&&!e.shiftKey&&!on?1:k=='ArrowUp'||k=='PageUp'||k==' '&&!on?-1:0;if(d){e.preventDefault();if(!e.repeat)move(d)}else if(k=='Home'||k=='End'){free();lastWheel=lastKey=-1e9}});
-    addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const d=y0-e.changedTouches[0].clientY;if(held>=0&&Math.abs(d)>30)move(Math.sign(d))},{passive:true});
-    addEventListener('scroll',()=>{const y=scrollY,was=lastY;lastY=y;if(held>=0||performance.now()-Math.max(lastWheel,lastKey)>300)return;
-      const a=at(0),b=at(6),m=innerHeight*.3;if(y>was&&was<a&&y>a-m||y<was&&was>b&&y<b+m)hold(y>was?0:6);else if(y>=a&&y<=b&&y!=was)hold(Math.round(clamp((y-a)/(b-a))*6))},{passive:true});
-    addEventListener('resize',()=>{if(held>=0&&held<9&&!busy)scrollTo({top:at(held),behavior:'instant'})});
-    addEventListener('click',e=>{if(e.target.closest('a[href],.skip')){lastWheel=lastKey=-1e9;if(held>=0)free()}},true);
-  }
   $('.skip').onclick=()=>{scrollTo({top:how.offsetTop+how.offsetHeight-110,behavior:'instant'});$('.trio a').focus({preventScroll:true})};
 }
 
@@ -464,6 +437,7 @@ chips('#days',days.map(d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'num
 $('#days').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>times(days[i])));times(days[0]);
 $('#f').onsubmit=e=>{e.preventDefault();$('#f').style.display='none';$('#done').style.display='block'};
 </script>
+<script src="assets/marks.js"></script>
 <script src="assets/body/body.js"></script>
 </body>
 </html>

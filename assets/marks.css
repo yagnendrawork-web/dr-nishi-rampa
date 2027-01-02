@@ -1,0 +1,17 @@
+/* Text highlights that draw themselves while you scroll. marks.js sets --p from 0 to 1; without it everything shows complete.
+   .u an underline, .hl a rounded marker behind the words, .hl.hot the same in amber, .pop a small label that grows in */
+.u,.hl{--p:1;background-repeat:no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.3,1)}
+.u{background-image:linear-gradient(90deg,#4fb3a9,#0f7c7b 55%,#e0a23b);background-size:calc(var(--p)*100%) .09em;background-position:0 96%;padding-bottom:.1em}
+.dark .u,#how .u{background-image:linear-gradient(90deg,#8fd0c6,#cfe8e2 50%,#e0a23b)}
+.hl{--a:#bfe3db;--b:#dff1ed;background-image:linear-gradient(90deg,var(--a),var(--b));background-size:calc(var(--p)*100%) 100%;border-radius:.32em;padding:.06em .32em .1em;margin-left:-.32em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.hot{--a:#f8dcab;--b:#fdf1dc}
+p .hl,li .hl{margin:0 -.12em;padding:.08em .22em}
+.side .hl{margin:0 .04em}.side .hl:first-child{margin-left:-.1em}
+.pop{width:fit-content;padding:.22rem .8rem;border-radius:99px;background:#dff1ed;transform-origin:0 50%;transform:scale(calc(.82 + .18*var(--p,1)));opacity:calc(.25 + .75*var(--p,1));transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .3s}.late .pop{background:#fdf1dc}
+/* the problem you are reading about: its name carries the strong marker, and it moves on with you */
+.stage-row h4 .hl{transition:background-size .45s cubic-bezier(.2,.7,.3,1),color .35s,--a .35s,--b .35s}
+.stage-row.now h4 .hl{--a:#0f7c7b;--b:#0b5556;color:#fff}
+@property --a{syntax:'<color>';inherits:true;initial-value:#bfe3db}
+@property --b{syntax:'<color>';inherits:true;initial-value:#dff1ed}
+@media(min-width:1001px){.stage-name{position:sticky;top:120px;align-self:start}}
+@media(forced-colors:active){.u{text-decoration:underline}}
