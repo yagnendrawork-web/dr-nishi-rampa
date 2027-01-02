@@ -96,7 +96,7 @@ Note: Every new lump should be examined.
 [lumps]
 Button: Lumps and bumps
 Name: Lumps and bumps
-Where: Anywhere. Shown on the upper arm
+Where: Shown on the upper arm as an example. Can be anywhere on the body
 Draft: Shortened from Dr. Nishi's text, for her approval
 What it is: A swelling in or under the skin, such as a lipoma (soft fatty tissue) or a cyst. Many are harmless.
 Common signs:

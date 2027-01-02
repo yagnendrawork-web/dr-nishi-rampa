@@ -92,6 +92,7 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 6vw clamp(3rem,6vw,5rem)}
 .trio a{background:#fff;border-radius:18px;padding:1.5rem;text-decoration:none;color:var(--ink);transition:transform .3s,background .3s}
 .trio a:hover{transform:translateY(-6px);background:var(--mint)}
+.facts{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:1.6rem 2.4rem;margin-bottom:1.8rem}.facts a{color:#0b615f;overflow-wrap:anywhere}@media(max-width:900px){.facts{grid-template-columns:minmax(0,1fr)}}
 .trio h3{font-size:1.4rem;margin-bottom:.3rem}
 .tag{font-size:.8rem;color:var(--teal);font-weight:700}
 .dark{background:var(--deep);color:#e4f2ef}.dark h2,.dark h3{color:#fff}
@@ -137,6 +138,8 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .info .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--mint);color:var(--deep);cursor:pointer;display:grid;place-items:center}.info .x:hover{background:#b3dcd3}
 /* seen early, seen late: photos load only after a tap */
 .stages{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin:2.4rem 0 1rem}
+@media(max-width:760px){.stages.swipe{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6vw;margin:1.4rem -6vw 0;padding:.6rem 6vw 1.2rem;scrollbar-width:none}.swipe .stage-card{flex:0 0 86%;scroll-snap-align:start}}
+.veil:not([data-src]){background:radial-gradient(60% 70% at 35% 45%,#c98a6b,transparent),radial-gradient(50% 60% at 75% 65%,#b9a06a,transparent),#b98a80}
 .stage-card{background:#fff;border-radius:26px;padding:1rem 1rem 1.6rem;box-shadow:0 -10px 40px rgba(11,59,60,.08)}
 .stage-card h3{font-size:clamp(1.5rem,2.4vw,2rem);margin:.2rem 0 .5rem}.stage-card>:not(.veil){margin-left:.8rem;margin-right:.8rem}.stage-card ul{padding-left:1.2rem;margin-top:.7rem}.stage-card li{margin:.25rem 0}
 .when{display:block;margin-top:1.2rem;font-size:.95rem;color:#0b615f}.late .when{color:#9a4b12}
@@ -241,13 +244,39 @@ footer{padding-bottom:6rem}}
       <b class="when">Within 24 to 48 hours of the first pain</b><h3>Seen early</h3><p>Early acute appendicitis, during keyhole surgery.</p><ul><li>Inflammation is mostly limited to the appendix</li><li>Surgery is usually simpler</li><li>Recovery is usually faster</li></ul>
     </article>
     <article class="stage-card late">
-      <div class="veil" data-src="assets/appendix-late.webp" data-alt="Keyhole surgery view of a swollen appendix with gangrenous appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRrgCAABXRUJQVlA4WAoAAAAwAAAAPwAAJwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIUAAAAAFHIBZM/KXXlUNEZANGsW21IQ7yLTwLPw5+UUAxABJSHKD9rbOJ6P8EfD2cWNcerlS/U0HVGRAq6iVHIZ5i/7eAUFFTQdU5XKl+fz2cWNcGVlA4IHIAAABQBACdASpAACgAPtFgpk+qqiwiKBqqqYAaCWUAwrQmwcO29Rn65f2PWYPYAP7SYHRmj7YdGIyDhlx/YmtyojJsaSklwrpYCb92LyGaGP6mXUI8oJmRTZ7lS/nW6wExnv/Z5j1/S15iUbaaA7JTa1OjgAA=)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
+      <div class="veil" data-src="assets/appendix-late.webp" data-alt="Keyhole surgery view of a dark, swollen appendix with gangrenous appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwCQCdASpAACgAPulipk2pJaOiMrSeYSAdCUAWf2p7C77Iju+nDxldaKjmRvTGz8RE5UtZafm+AhjBzBbZOGXunwjPZZlJm/SQcsDmtD3D4pe8WCAAuuxJ1wgZ2jc2rEpLkU36prJI2h1LyuGVao0NIuqPTKWyUkqqSNrG4foQmHURmEpkszHkjBVLrFl1Sh+/2YkSOz8NrdVo5ZTm70QX1dkOJA6yAeYAxf2vAn1IXFhi06F3i4OM19oWY3tOQJ6KlRT1L74jnGEAAAA=)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
       <b class="when">After waiting longer</b><h3>Seen late</h3><p>Gangrenous appendicitis: part of the appendix has lost its blood supply.</p><ul><li>More infection, sometimes with pus or a mass</li><li>Surgery is more complex</li><li>Recovery usually takes longer</li></ul>
     </article>
   </div>
   <div class="act"><div><h3>See a doctor the same day</h3><ul><li>Pain that starts near the navel and moves to the lower right side</li><li>Belly pain that keeps getting worse, or hurts more when you move or cough</li><li>Belly pain with fever, vomiting or loss of appetite</li></ul></div>
   <div><h3>Go to an emergency department</h3><p>If the pain is severe, the belly feels hard, or the person is faint or confused, do not wait for an appointment.</p></div>
   <p style="grid-column:1/-1">The same is true for hernias, gallbladder stones and new lumps: an early check usually leaves more options.<br><a class="btn" href="#book">Book a visit</a></p></div>
+</div></section>
+
+
+<section id="early-gallbladder" style="padding-top:0"><div class="wrap">
+  <h2>Gallbladder problems, early and late</h2>
+  <p style="max-width:62ch">Gallstones can start with mild attacks of pain. If a stone stays stuck, the gallbladder can become inflamed, and treatment usually becomes harder the longer it is left.</p>
+  <div class="stages swipe" role="group" aria-label="Four stages of gallbladder problems" tabindex="0">
+    <article class="stage-card">
+      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+      <b class="when">Mild, early symptoms</b><h3>Symptomatic gallstone disease</h3><p>Stones in the gallbladder are causing attacks of pain.</p><ul><li>Pain in the upper right of the belly that comes and goes, often after a meal</li><li>Surgery can usually be planned ahead</li></ul>
+    </article>
+    <article class="stage-card">
+      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+      <b class="when">Early presentation</b><h3>Acute calculous cholecystitis</h3><p>A stone is stuck and the gallbladder has become inflamed.</p><ul><li>Steady pain, often with fever or vomiting</li><li>Needs hospital care, and often early keyhole surgery</li></ul>
+    </article>
+    <article class="stage-card late">
+      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+      <b class="when">Late presentation</b><h3>Acute calculous cholecystitis</h3><p>The inflammation has gone on for longer before treatment.</p><ul><li>More swelling and scarring around the gallbladder</li><li>Surgery is more complex, and recovery can take longer</li></ul>
+    </article>
+    <article class="stage-card late">
+      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+      <b class="when">Late presentation</b><h3>Gallbladder mass formation</h3><p>The inflamed gallbladder and the tissue around it stick together and form a lump.</p><ul><li>A tender lump may be felt on the upper right side</li><li>Needs hospital care, and surgery is more complex</li></ul>
+    </article>
+  </div>
+  <p class="tag">Draft text, for the doctor's approval</p><br>
+  <p><a class="btn" href="blog.html#gallstones">Read about gallstones</a></p>
 </div></section>
 
 <section id="about"><div class="wrap explore"><div><h2>About Dr. Nishi</h2>
@@ -266,8 +295,9 @@ footer{padding-bottom:6rem}}
 
 <section id="visit" style="background:var(--mint)"><div class="wrap"><h2>Visit</h2>
   
-  <p><b>GVK Prime Clinics</b><br>1st floor, Door No 1, 69/16, MVP Sector 3, Rythu Bazar Road,<br>MVP Colony, Visakhapatnam, Andhra Pradesh 530017</p><br>
-  <p><b>Consultation hours</b><br>Monday to Saturday, 6 to 8 PM<br>Sunday, 10 AM to 2 PM</p><br>
+  <div class="facts"><p><b>GVK Prime Clinics</b><br>1st floor, Door No 1, 69/16, MVP Sector 3, Rythu Bazar Road, MVP Colony, Visakhapatnam, Andhra Pradesh 530017</p>
+  <p><b>Consultation hours</b><br>Monday to Saturday, 6 to 8 PM<br>Sunday, 10 AM to 2 PM</p>
+  <p><b>Contact</b><br>Phone: <a href="tel:+919549542024">95495 42024</a><br>Email: <a href="mailto:dr.nishirampa@gmail.com">dr.nishirampa@gmail.com</a></p></div>
   <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=GVK%20Prime%20Clinics%2C%20MVP%20Colony%2C%20Visakhapatnam%20530017" target="_blank" rel="noopener">Open in Google Maps</a>
 </div></section>
 
@@ -374,7 +404,7 @@ addEventListener('click',e=>{if(!e.target.closest('.menu'))openMenu(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('open')){openMenu(false);menu.focus()}});
 
 /* surgical photos: fetched only when someone chooses to see them */
-document.querySelectorAll('.veil').forEach(v=>{const see=v.querySelector('.frost .btn'), hide=v.querySelector('.hide');
+document.querySelectorAll('.veil[data-src]').forEach(v=>{const see=v.querySelector('.frost .btn'), hide=v.querySelector('.hide');
   see.onclick=async()=>{let im=v.querySelector('img');if(!im){im=Object.assign(new Image(),{alt:v.dataset.alt,src:v.dataset.src});try{await im.decode()}catch{see.textContent='Image could not load. Try again';return}v.prepend(im);im.offsetWidth}im.hidden=false;im.offsetWidth;v.classList.add('open');hide.focus({preventScroll:true})};
   hide.onclick=()=>{v.classList.remove('open');see.focus({preventScroll:true});setTimeout(()=>{if(!v.classList.contains('open'))v.querySelector('img').hidden=true},700)};
 });
