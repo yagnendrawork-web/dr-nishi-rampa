@@ -35,7 +35,9 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .btn.alt{background:#fff;color:var(--deep)}
 :focus-visible{outline:3px solid #e0a23b;outline-offset:2px}
 /* how laparoscopy works: --len is the scroll distance while pinned */
-#how{padding:0;height:calc(100vh + var(--len));--len:165vh;background:#061718;color:#e4f2ef}
+#how{position:relative;padding:0;height:calc(100vh + var(--len));height:calc(100svh + var(--len));--gap:50vh;--len:calc(6*var(--gap));background:#061718;color:#e4f2ef}
+/* phones: the browser itself stops at each step. Computers: see "one scroll, one step" in the script */
+.at{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}html.snap{scroll-snap-type:y proximity}.snap .trio{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:90px}html.held{overflow:hidden;scrollbar-gutter:stable}
 .how{position:sticky;top:0;height:100vh;height:100svh;max-width:1500px;margin:auto;overflow:hidden;padding:calc(var(--bar,82px) + 28px) 5vw 30px;display:grid;grid-template:"head skip" auto "abd mon" auto "abd text" minmax(0,1fr)/1.75fr 1fr;gap:1.4rem 2.5rem}
 .how h2{color:#fff;margin:0 0 .4rem}.how .tag{color:#8fd0c6}.how-head{grid-area:head;z-index:1}.how .skip{grid-area:skip;justify-self:end;align-self:start;z-index:1}
 .how-abd{grid-area:abd;position:relative;min-height:0;margin:-3rem -1rem 0 -5vw;container-type:size}
@@ -129,7 +131,13 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .flag b{position:absolute;left:58px;top:0;translate:0 -50%;width:max-content;max-width:min(210px,var(--room,210px));padding:.45rem .85rem;border-radius:16px;background:var(--paper);color:var(--deep);font:700 .95rem/1.25 'Manrope',system-ui,sans-serif}.flag.l b{left:auto;right:58px}
 .pin{position:absolute;left:max(3vw,calc(50vw - 680px));bottom:7%;width:112px;padding:.7rem .5rem .6rem;border-radius:18px;background:rgba(9,38,40,.78);box-shadow:inset 0 0 0 1px rgba(143,208,198,.22);text-align:center;color:#cfe8e2;font:600 .8rem/1.3 'Manrope',system-ui,sans-serif;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.pin canvas{display:block;width:72px;height:168px;margin:0 auto .4rem}.pin span{display:block;text-wrap:balance}
 .live.ready .pin{opacity:1;visibility:visible;transition:opacity .35s .15s}.pin.no,.body3d:not(.live) .pin{display:none}
-.tip{position:absolute;left:calc(50% - 400px);top:47%;color:#fff;font:400 1.5rem var(--h);white-space:nowrap;pointer-events:none;transition:opacity .3s}.open .tip{opacity:0}
+.tip{position:absolute;right:calc(50% + 250px);top:50%;translate:0 -50%;width:min(330px,calc(46vw - 250px));text-align:right;color:#fff;pointer-events:none;transition:opacity .3s}.open .tip{opacity:0}
+.tip b{display:block;font:400 clamp(2rem,3vw,2.7rem)/1.08 var(--h);text-wrap:balance}.tip span{display:block;margin-top:.8rem;font-size:1.1rem;line-height:1.4;color:#a9dbd2}.body3d:not(.live) .tip span{display:none}
+/* turning the body: drag it, or use the two arrows */
+.body3d{touch-action:pan-y;user-select:none;-webkit-user-select:none}.live{cursor:grab}.live.turning,.live.turning *{cursor:grabbing!important}.info{cursor:auto;user-select:text;-webkit-user-select:text;touch-action:auto}
+.turn{position:absolute;left:50%;top:50%;width:420px;translate:-50% -50%;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .25s}.body3d:not(.live) .turn{display:none}
+.turn button{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(143,208,198,.45);border-radius:50%;background:rgba(12,52,54,.82);color:#e4f2ef;cursor:pointer;pointer-events:auto;transition:background .25s,transform .35s cubic-bezier(.3,2,.5,1)}.turn button:hover{background:var(--teal)}.turn button:active{transform:scale(.9)}
+.open .turn{left:var(--cx,50%);top:auto;bottom:5%;width:auto;gap:14px;translate:-50% 0}.open:not(.ready) .turn{opacity:0;visibility:hidden}.turned .pin{opacity:0!important}
 .info{position:absolute;right:max(6vw,calc(50vw - 680px));top:50%;width:min(400px,44%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:1.5rem 1.6rem;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;visibility:hidden;opacity:0;translate:18px -50%;transition:opacity .16s,translate .16s,visibility 0s .16s}
 .ready .info{visibility:visible;opacity:1;translate:0 -50%;transition:opacity .3s .2s,translate .45s .2s cubic-bezier(.2,.9,.3,1)}
 .info h3{color:var(--deep);font-size:1.65rem;padding-right:2.6rem}.info h4{font:700 .92rem 'Manrope',system-ui,sans-serif;color:#0b615f;margin:.9rem 0 .15rem}.info .where{margin:.35rem 0 0;padding-left:1.05rem;position:relative;color:#4a5f5c;font-weight:600;font-size:.95em}.info .where:before{content:"";position:absolute;left:0;top:.42em;width:.6em;height:.6em;border-radius:50%;background:#e0a23b}.info ul{padding-left:1.15rem}.info li::marker{color:var(--teal)}
@@ -137,11 +145,15 @@ nav{display:flex;gap:1.6rem}nav a{color:var(--ink);text-decoration:none;font-siz
 .info:has(.more){padding-bottom:0}.info .more{position:sticky;bottom:0;z-index:1;display:block;margin:1.1rem -1.6rem 0;padding:.8rem 1.6rem 1.1rem;background:var(--paper);box-shadow:0 -14px 16px -6px #f7f5f1;text-decoration:none}.info .more b{display:block;padding:.75rem 1rem;border-radius:99px;background:var(--teal);color:#fff;text-align:center;transition:background .25s}.info .more:hover b{background:var(--deep)}.info .more span{display:block;margin-top:.4rem;text-align:center;font-size:.86rem;line-height:1.35;font-weight:600;color:#33504c}
 .info .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--mint);color:var(--deep);cursor:pointer;display:grid;place-items:center}.info .x:hover{background:#b3dcd3}
 /* seen early, seen late: photos load only after a tap */
-.stages{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin:2.4rem 0 1rem}
-@media(max-width:760px){.stages.swipe{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6vw;margin:1.4rem -6vw 0;padding:.6rem 6vw 1.2rem;scrollbar-width:none}.swipe .stage-card{flex:0 0 86%;scroll-snap-align:start}}
+.side{font-size:clamp(1.6rem,3vw,2.3rem);margin-top:2.6rem;padding-bottom:.9rem;border-bottom:1px solid #cfd8d5}
+.line{display:grid;grid-template-columns:210px minmax(0,1fr);gap:1.2rem 2rem;padding:2rem 0;border-bottom:1px solid #cfd8d5}.line:has(+.act){border:0}
+.line h4{font:400 clamp(1.5rem,2.2vw,1.8rem)/1.15 var(--h);color:var(--deep);margin-bottom:.6rem}.line-name p{font-size:1rem;line-height:1.5}.line-name .tag{margin-top:.6rem;font-size:.8rem}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media(max-width:1000px){.line{grid-template-columns:minmax(0,1fr)}.line-name p{max-width:60ch}}
+@media(max-width:760px){.stages{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 6vw;margin:0 -6vw;padding:.4rem 6vw 1rem;scrollbar-width:none}.stages .stage-card{flex:0 0 86%;scroll-snap-align:start}}
 .veil:not([data-src]){background:radial-gradient(60% 70% at 35% 45%,#c98a6b,transparent),radial-gradient(50% 60% at 75% 65%,#b9a06a,transparent),#b98a80}
 .stage-card{background:#fff;border-radius:26px;padding:1rem 1rem 1.6rem;box-shadow:0 -10px 40px rgba(11,59,60,.08)}
-.stage-card h3{font-size:clamp(1.5rem,2.4vw,2rem);margin:.2rem 0 .5rem}.stage-card>:not(.veil){margin-left:.8rem;margin-right:.8rem}.stage-card ul{padding-left:1.2rem;margin-top:.7rem}.stage-card li{margin:.25rem 0}
+.stage-card h5{font:400 clamp(1.4rem,2vw,1.7rem)/1.12 var(--h);color:var(--deep);margin:.2rem 0 .5rem}.stage-card{line-height:1.5}.stage-card>:not(.veil){margin-left:.8rem;margin-right:.8rem}.stage-card ul{padding-left:1.2rem;margin-top:.7rem}.stage-card li{margin:.25rem 0}
 .when{display:block;margin-top:1.2rem;font-size:.95rem;color:#0b615f}.late .when{color:#9a4b12}
 .veil{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#caa center/cover;isolation:isolate}
 .veil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px);transform:scale(1.12);transition:filter .7s,transform .7s}
@@ -173,7 +185,7 @@ footer{background:#041d1e;color:#9fc4bd;padding:3rem 6vw;font-size:.9rem}
 .how h2{font-size:clamp(1.55rem,7.4vw,3rem);margin-bottom:.1rem}.how-abd{margin:-.4rem -6vw 0}.how-abd canvas{bottom:50%;transform:translate(-50%,50%)}.how-note{left:6vw}.how .skip{justify-self:start;padding:.7rem 1.3rem}.bars{margin-bottom:.7rem}.steps li{min-height:5.2em}.how-mon{width:min(100%,calc((100svh - 400px)*.72));min-width:200px;justify-self:center}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){.how{padding:calc(var(--bar,82px) + 8px) 6vw 12px;gap:.4rem 1.5rem;grid-template-columns:1.25fr 1fr}.how-abd{margin-top:-1.5rem}.how-mon{width:min(100%,calc((100svh - 258px)*1.78))}.how h2{font-size:1.5rem}.how .skip{padding:.45rem 1.1rem}.bars{margin-bottom:.4rem}.steps li{font-size:1.05rem}.steps b,.how-head .tag{display:none}.how-text{padding-right:64px}.wa{width:54px;height:54px;padding:0;display:grid;place-items:center}.wa svg{display:block}.wa span{display:none}}
 @media(max-height:700px) and (max-aspect-ratio:1/1){.how{gap:.4rem;padding-bottom:14px}.steps li{font-size:1.12rem;min-height:4.4em}.steps b{margin-bottom:.1rem}.how .skip{padding:.55rem 1.1rem}.bars{margin-bottom:.45rem}.how-head .tag{display:none}}
-@media(max-width:760px){.trio,.explore,.stages,.act{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.trio,.explore,.act{grid-template-columns:minmax(0,1fr)}
 .menu{display:block;margin-right:-.4rem}header{gap:.5rem}.brand{gap:8px}.brand img{width:36px;height:36px}header b{font-size:clamp(.95rem,4.6vw,1.12rem)}header .btn{padding:.85rem 1.2rem}
 nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:.6rem;border-radius:22px;background:var(--paper);box-shadow:0 8px 30px rgba(0,0,0,.18)}
 nav.open{display:grid;gap:0}nav a{padding:.8rem 1rem;font-size:1.05rem}
@@ -181,12 +193,14 @@ nav.open{display:grid;gap:0}nav a{padding:.8rem 1rem;font-size:1.05rem}
 .wa{width:54px;height:54px;padding:0;display:grid;place-items:center;transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.3,2,.5,1)}
 .wa svg{display:block}.wa span{display:none}.wa.off{opacity:0;visibility:hidden}
 footer{padding-bottom:6rem}}
+@media(max-width:760px) and (max-height:700px){.tip span{display:none}}
 @media(max-height:760px){.sheet .wa{opacity:0;visibility:hidden}}
 @media(max-height:560px) and (min-width:761px){.body3d{height:max(300px,calc(100svh - 92px));scroll-margin-top:88px}.info{padding:1.1rem 1.3rem}.pin{left:10px;width:76px;padding:.45rem .3rem;font-size:.7rem;border-radius:14px}.pin canvas{width:46px;height:104px;margin-bottom:.2rem}}
 /* conditions on phones: the card is a bottom sheet */
-@media(max-width:1000px){.tip{left:50%;top:auto;bottom:10px;transform:translateX(-50%);font:700 1.05rem 'Manrope',system-ui,sans-serif}}
-@media(max-width:760px){.body3d{height:clamp(440px,calc(100svh - 212px),760px)}.info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:69%;padding:.95rem 6vw 1rem;border-radius:24px 24px 0 0;font-size:.95rem;line-height:1.42;translate:0 40px}.ready .info{translate:0 0}.info h3{font-size:1.4rem}.info .where{margin-top:.15rem;padding-right:2rem}.flag b{font-size:.86rem;padding:.4rem .7rem}.pin{left:6px;top:8px;bottom:auto;width:72px;padding:.4rem .2rem;font-size:.68rem;line-height:1.25;border-radius:14px}.pin canvas{width:40px;height:88px;margin-bottom:.2rem}.info h4{margin:.6rem 0 .05rem;font-size:.88rem}.info .note{margin-top:.7rem;padding:.5rem .8rem}.info .more{margin:.8rem -6vw 0;padding:.55rem 6vw .7rem}.info .more b{padding:.68rem 1rem}.info .more span{margin-top:.25rem;font-size:.82rem}.info .x{right:10px;top:8px}
-.sheet .wa{opacity:0;visibility:hidden}#conditions{padding-bottom:0}.body3d .poster{transform:translateY(-2.85%) scale(.948)}.cond-head h2{font-size:1.9rem}.groups{width:auto;margin:.8rem -2vw 0}.groups button{flex:1 1 auto;padding:.5rem .3rem;font-size:clamp(.68rem,3.4vw,.95rem)}.groups span{display:none}.tabs{margin-top:.4rem;gap:.4rem}.tabs button{padding:.55rem .75rem;font-size:.86rem}.portrait{grid-area:auto}}
+@media(min-width:761px) and (max-width:1000px){.tip{right:calc(50% + 228px);width:calc(50vw - 244px)}.tip b{font-size:1.6rem}.tip span{font-size:.95rem}}
+@media(max-width:760px){.tip{left:0;right:0;top:auto;bottom:6px;translate:0 0;width:auto;text-align:center}.tip b{width:max-content;margin:auto;padding:.65rem 1.2rem;border-radius:99px;background:var(--paper);color:var(--deep);font:700 1.12rem/1.2 'Manrope',system-ui,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.4)}.tip span{margin-top:.45rem;font-size:.95rem}}
+@media(max-width:760px){.body3d{height:clamp(440px,calc(100svh - 212px),760px)}.info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:69%;padding:.95rem 6vw 1rem;border-radius:24px 24px 0 0;font-size:.95rem;line-height:1.42;translate:0 40px}.ready .info{translate:0 0}.info h3{font-size:1.4rem}.info .where{margin-top:.15rem;padding-right:2rem}.flag b{font-size:.86rem;padding:.4rem .7rem}.tip span{font-size:.9rem}.turn{width:calc(100% - 20px);top:40%}.turn button{width:52px;height:52px}.open .turn{left:auto;right:10px;top:8px;bottom:auto;translate:0 0;gap:8px}.open .turn button{width:46px;height:46px}.pin{left:6px;top:8px;bottom:auto;width:72px;padding:.4rem .2rem;font-size:.68rem;line-height:1.25;border-radius:14px}.pin canvas{width:40px;height:88px;margin-bottom:.2rem}.info h4{margin:.6rem 0 .05rem;font-size:.88rem}.info .note{margin-top:.7rem;padding:.5rem .8rem}.info .more{margin:.8rem -6vw 0;padding:.55rem 6vw .7rem}.info .more b{padding:.68rem 1rem}.info .more span{margin-top:.25rem;font-size:.82rem}.info .x{right:10px;top:8px}
+.sheet .wa{opacity:0;visibility:hidden}#conditions{padding-bottom:0}.body3d .poster{transform:translateY(-7.46%) scale(.864)}.cond-head h2{font-size:1.9rem}.groups{width:auto;margin:.8rem -2vw 0}.groups button{flex:1 1 auto;padding:.5rem .3rem;font-size:clamp(.68rem,3.4vw,.95rem)}.groups span{display:none}.tabs{margin-top:.4rem;gap:.4rem}.tabs button{padding:.55rem .75rem;font-size:.86rem}.portrait{grid-area:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important;scroll-behavior:auto}#hero{height:100svh}.hint,.ring,.who>:not(h1){display:none}.who{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pill:before,.dot i:before{animation:none!important}.dot i:before{transform:scale(1.7);opacity:.5}}
 @media(min-width:761px) and (max-width:920px){nav{gap:.85rem}header b{font-size:1.05rem}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){.who h1{font-size:min(6vw,13vh)}.who h1 span{display:inline}.who .role{margin-top:.5rem;font-size:1.1rem}.who .quals{margin:0 0 .8rem;font-size:.95rem}.hint .cue{margin-top:.3rem}.cue i{height:32px;width:22px}}
@@ -230,53 +244,59 @@ footer{padding-bottom:6rem}}
   <div class="groups" role="group" aria-label="Choose a type of treatment"><button type="button" data-g="lap" aria-pressed="true">Laparoscopic<span> surgery</span></button><button type="button" data-g="gen" aria-pressed="false">General<span> surgery</span></button><button type="button" data-g="foot" aria-pressed="false">Foot and leg<span> care</span></button><button type="button" data-g="proct" aria-pressed="false">Proctology</button></div>
   <div class="tabs" role="group" aria-label="Choose a condition"><button type="button" id="c-gallbladder" data-c="gallbladder" data-g="lap" aria-pressed="false">Gallbladder stones</button><button type="button" id="c-appendicitis" data-c="appendicitis" data-g="lap" aria-pressed="false">Appendicitis</button><button type="button" id="c-hernia" data-c="hernia" data-g="lap" aria-pressed="false">Hernia</button><button type="button" id="c-lumps" data-c="lumps" data-g="gen" aria-pressed="false" hidden>Lumps and bumps</button><button type="button" id="c-breast" data-c="breast" data-g="gen" aria-pressed="false" hidden>Breast lumps</button><button type="button" id="c-circumcision" data-c="circumcision" data-g="gen" aria-pressed="false" hidden>Circumcision</button><button type="button" id="c-ulcers" data-c="ulcers" data-g="gen" aria-pressed="false" hidden>Ulcers</button><button type="button" id="c-foot" data-c="foot" data-g="foot" aria-pressed="false" hidden>Diabetic foot</button><button type="button" id="c-cellulitis" data-c="cellulitis" data-g="foot" aria-pressed="false" hidden>Cellulitis</button><button type="button" id="c-piles" data-c="piles" data-g="proct" aria-pressed="false" hidden>Piles</button><button type="button" id="c-fissure" data-c="fissure" data-g="proct" aria-pressed="false" hidden>Fissure</button><button type="button" id="c-fistula" data-c="fistula" data-g="proct" aria-pressed="false" hidden>Fistula</button><button type="button" id="c-pilonidal" data-c="pilonidal" data-g="proct" aria-pressed="false" hidden>Pilonidal sinus</button></div>
   <div class="body3d"><img class="poster" src="assets/body/poster.webp" width="900" height="1600" loading="lazy" alt=""><canvas role="img" aria-label="3D model of the body with the organs inside"></canvas>
-    <svg aria-hidden="true"><path class="wire" pathLength="1"/></svg><div class="dots" role="group" aria-label="Points on the body"></div><p class="tip">Tap a dot to learn more</p><div class="flag" aria-hidden="true"><i></i><b></b></div><div class="pin no" aria-hidden="true"><canvas></canvas><span></span></div>
+    <svg aria-hidden="true"><path class="wire" pathLength="1"/></svg><div class="dots" role="group" aria-label="Points on the body"></div><p class="tip"><b>Tap a dot to learn more</b><span>Drag left or right to turn the body</span></p>
+    <div class="turn" role="group" aria-label="Turn the body"><button type="button" data-t="-1" aria-label="Turn to the left"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9c-2.500 7-14 8-17.500 1M3 15.500V9.500h6"/></svg></button><button type="button" data-t="1" aria-label="Turn to the right"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2.500 7 14 8 17.500 1M21 15.500V9.500h-6"/></svg></button></div><div class="flag" aria-hidden="true"><i></i><b></b></div><div class="pin no" aria-hidden="true"><canvas></canvas><span></span></div>
     <div class="info" role="region" aria-live="polite"><button type="button" class="x" aria-label="Close and show the full body"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="position:static;width:18px;height:18px"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div class="info-text"></div></div>
   </div>
 </div></section>
 
 <section id="early"><div class="wrap">
   <h2>Don't wait for the pain to get worse</h2>
-  <p style="max-width:62ch">Appendicitis is often called “24 hours pain”, and timing matters. Surgery is best done within 24 to 48 hours of the first symptoms, when it is usually a simpler operation. Left longer, infection can build up, and both the surgery and the recovery become harder.</p>
-  <div class="stages">
-    <article class="stage-card ">
-      <div class="veil" data-src="assets/appendix-early.webp" data-alt="Keyhole surgery view of an appendix with early acute appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRuwCAABXRUJQVlA4WAoAAAAwAAAAPwAAJwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIUAAAAAFHIBZM/KXXlUNEZANGsW21IQ7yLTwLPw5+UUAxABJSHKD9rbOJ6P8EfD2cWNcerlS/U0HVGRAq6iVHIZ5i/7eAUFFTQdU5XKl+fz2cWNcGVlA4IKYAAAAQCACdASpAACgAPrlOm0u8qCKhurZsA5AXCWMAt3RRhFko1Izt5dgyTHVxuhTA8yFpAjvFDJOO6n5m9SdRv3sP93yxqxizpTfAAPx7dvmt9RArxe1syf28n7xgUnZWwV1T9jdQhzC5G5bgkCcwjW1O9g+FCFeNj3uB0gg8FPR6+MpNxdIlNAEx+DrdypRe4Fia7ArcDpMo+7eGdoLYFRJfTREYPQAA)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
-      <b class="when">Within 24 to 48 hours of the first pain</b><h3>Seen early</h3><p>Early acute appendicitis, during keyhole surgery.</p><ul><li>Inflammation is mostly limited to the appendix</li><li>Surgery is usually simpler</li><li>Recovery is usually faster</li></ul>
-    </article>
-    <article class="stage-card late">
-      <div class="veil" data-src="assets/appendix-late.webp" data-alt="Keyhole surgery view of a dark, swollen appendix with gangrenous appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwCQCdASpAACgAPulipk2pJaOiMrSeYSAdCUAWf2p7C77Iju+nDxldaKjmRvTGz8RE5UtZafm+AhjBzBbZOGXunwjPZZlJm/SQcsDmtD3D4pe8WCAAuuxJ1wgZ2jc2rEpLkU36prJI2h1LyuGVao0NIuqPTKWyUkqqSNrG4foQmHURmEpkszHkjBVLrFl1Sh+/2YkSOz8NrdVo5ZTm70QX1dkOJA6yAeYAxf2vAn1IXFhi06F3i4OM19oWY3tOQJ6KlRT1L74jnGEAAAA=)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
-      <b class="when">After waiting longer</b><h3>Seen late</h3><p>Gangrenous appendicitis: part of the appendix has lost its blood supply.</p><ul><li>More infection, sometimes with pus or a mass</li><li>Surgery is more complex</li><li>Recovery usually takes longer</li></ul>
-    </article>
+  <p style="max-width:62ch">When a problem is treated early, surgery is usually simpler. Left longer, both the surgery and the recovery can become harder.</p>
+  <h3 class="side">Early and late presentation</h3>
+  
+  <div class="line">
+    <div class="line-name"><h4>Appendicitis</h4><p>Often called “24 hours pain”. Surgery is best done within 24 to 48 hours of the first symptoms.</p></div>
+    <div class="stages" role="group" aria-label="Appendicitis: seen early and seen late" tabindex="0">
+      <article class="stage-card">
+        <div class="veil" data-src="assets/appendix-early.webp" data-alt="Keyhole surgery view of an appendix with early acute appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRuwCAABXRUJQVlA4WAoAAAAwAAAAPwAAJwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIUAAAAAFHIBZM/KXXlUNEZANGsW21IQ7yLTwLPw5+UUAxABJSHKD9rbOJ6P8EfD2cWNcerlS/U0HVGRAq6iVHIZ5i/7eAUFFTQdU5XKl+fz2cWNcGVlA4IKYAAAAQCACdASpAACgAPrlOm0u8qCKhurZsA5AXCWMAt3RRhFko1Izt5dgyTHVxuhTA8yFpAjvFDJOO6n5m9SdRv3sP93yxqxizpTfAAPx7dvmt9RArxe1syf28n7xgUnZWwV1T9jdQhzC5G5bgkCcwjW1O9g+FCFeNj3uB0gg8FPR6+MpNxdIlNAEx+DrdypRe4Fia7ArcDpMo+7eGdoLYFRJfTREYPQAA)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
+        <b class="when">Seen early</b><h5>Early acute appendicitis</h5><p>Within 24 to 48 hours of the first pain.</p><ul><li>Inflammation is mostly limited to the appendix</li><li>Surgery is usually simpler</li><li>Recovery is usually faster</li></ul>
+      </article>
+      <article class="stage-card late">
+        <div class="veil" data-src="assets/appendix-late.webp" data-alt="Keyhole surgery view of a dark, swollen appendix with gangrenous appendicitis, held by an instrument" style="background-image:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwCQCdASpAACgAPulipk2pJaOiMrSeYSAdCUAWf2p7C77Iju+nDxldaKjmRvTGz8RE5UtZafm+AhjBzBbZOGXunwjPZZlJm/SQcsDmtD3D4pe8WCAAuuxJ1wgZ2jc2rEpLkU36prJI2h1LyuGVao0NIuqPTKWyUkqqSNrG4foQmHURmEpkszHkjBVLrFl1Sh+/2YkSOz8NrdVo5ZTm70QX1dkOJA6yAeYAxf2vAn1IXFhi06F3i4OM19oWY3tOQJ6KlRT1L74jnGEAAAA=)"><div class="frost"><b>Viewer discretion advised</b><span>Real image from inside the body during surgery.</span><button class="btn">Show image</button></div><button class="btn alt hide">Hide image</button></div>
+        <b class="when">Seen late</b><h5>Gangrenous appendicitis</h5><p>After waiting longer. Part of the appendix has lost its blood supply.</p><ul><li>More infection, sometimes with pus or a mass</li><li>Surgery is more complex</li><li>Recovery usually takes longer</li></ul>
+      </article>
+    </div>
   </div>
-  <div class="act"><div><h3>See a doctor the same day</h3><ul><li>Pain that starts near the navel and moves to the lower right side</li><li>Belly pain that keeps getting worse, or hurts more when you move or cough</li><li>Belly pain with fever, vomiting or loss of appetite</li></ul></div>
+  <div class="line" id="early-gallbladder">
+    <div class="line-name"><h4>Gallstone disease</h4><p>Stones can start with mild attacks of pain. Treatment usually becomes harder the longer it is left.</p><p class="tag">Draft text, for the doctor's approval</p><a class="more" href="blog.html#gallstones">Read about gallstones</a></div>
+    <div class="stages" role="group" aria-label="Gallstone disease: seen early and seen late" tabindex="0">
+      <article class="stage-card">
+        <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+        <b class="when">Seen early</b><h5>Symptomatic gallstone disease</h5><p>Mild, early symptoms: the stones are causing attacks of pain.</p><ul><li>Pain in the upper right of the belly that comes and goes, often after a meal</li><li>Surgery can usually be planned ahead</li></ul>
+      </article>
+      <article class="stage-card late">
+        <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+        <b class="when">Seen late</b><h5>Gallbladder mass formation</h5><p>The inflamed gallbladder and the tissue around it stick together and form a lump.</p><ul><li>A tender lump may be felt on the upper right side</li><li>Needs hospital care, and surgery is more complex</li></ul>
+      </article>
+    </div>
+  </div>
+  <div class="line">
+    <div class="line-name"><h4>Acute calculous cholecystitis</h4><p>A gallbladder that is inflamed because a stone is stuck.</p><p class="tag">Draft text, for the doctor's approval</p></div>
+    <div class="stages" role="group" aria-label="Acute calculous cholecystitis: seen early and seen late" tabindex="0">
+      <article class="stage-card">
+        <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+        <b class="when">Seen early</b><h5>Early inflammation</h5><p>The gallbladder has just become inflamed.</p><ul><li>Steady pain, often with fever or vomiting</li><li>Needs hospital care, and often early keyhole surgery</li></ul>
+      </article>
+      <article class="stage-card late">
+        <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
+        <b class="when">Seen late</b><h5>Late inflammation</h5><p>The inflammation has gone on for longer before treatment.</p><ul><li>More swelling and scarring around the gallbladder</li><li>Surgery is more complex, and recovery can take longer</li></ul>
+      </article>
+    </div>
+  </div>
+  <div class="act"><div><h3>See a doctor the same day</h3><ul><li>Pain that starts near the navel and moves to the lower right side</li><li>Belly pain that keeps getting worse, or hurts more when you move or cough</li><li>Belly pain with fever, vomiting or loss of appetite</li><li>Pain in the upper right side of the belly with fever, or yellow eyes or skin</li></ul></div>
   <div><h3>Go to an emergency department</h3><p>If the pain is severe, the belly feels hard, or the person is faint or confused, do not wait for an appointment.</p></div>
-  <p style="grid-column:1/-1">The same is true for hernias, gallbladder stones and new lumps: an early check usually leaves more options.<br><a class="btn" href="#book">Book a visit</a></p></div>
-</div></section>
-
-
-<section id="early-gallbladder" style="padding-top:0"><div class="wrap">
-  <h2>Gallbladder problems, early and late</h2>
-  <p style="max-width:62ch">Gallstones can start with mild attacks of pain. If a stone stays stuck, the gallbladder can become inflamed, and treatment usually becomes harder the longer it is left.</p>
-  <div class="stages swipe" role="group" aria-label="Four stages of gallbladder problems" tabindex="0">
-    <article class="stage-card">
-      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-      <b class="when">Mild, early symptoms</b><h3>Symptomatic gallstone disease</h3><p>Stones in the gallbladder are causing attacks of pain.</p><ul><li>Pain in the upper right of the belly that comes and goes, often after a meal</li><li>Surgery can usually be planned ahead</li></ul>
-    </article>
-    <article class="stage-card">
-      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-      <b class="when">Early presentation</b><h3>Acute calculous cholecystitis</h3><p>A stone is stuck and the gallbladder has become inflamed.</p><ul><li>Steady pain, often with fever or vomiting</li><li>Needs hospital care, and often early keyhole surgery</li></ul>
-    </article>
-    <article class="stage-card late">
-      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-      <b class="when">Late presentation</b><h3>Acute calculous cholecystitis</h3><p>The inflammation has gone on for longer before treatment.</p><ul><li>More swelling and scarring around the gallbladder</li><li>Surgery is more complex, and recovery can take longer</li></ul>
-    </article>
-    <article class="stage-card late">
-      <div class="veil"><div class="frost"><b>Photo to be added</b><span>Dr. Nishi's photo will go here, hidden until someone taps to see it.</span></div></div>
-      <b class="when">Late presentation</b><h3>Gallbladder mass formation</h3><p>The inflamed gallbladder and the tissue around it stick together and form a lump.</p><ul><li>A tender lump may be felt on the upper right side</li><li>Needs hospital care, and surgery is more complex</li></ul>
-    </article>
-  </div>
-  <p class="tag">Draft text, for the doctor's approval</p><br>
-  <p><a class="btn" href="blog.html#gallstones">Read about gallstones</a></p>
+  <p style="grid-column:1/-1">The same is true for hernias and new lumps: an early check usually leaves more options.<br><a class="btn" href="#book">Book a visit</a></p></div>
 </div></section>
 
 <section id="about"><div class="wrap explore"><div><h2>About Dr. Nishi</h2>
@@ -375,20 +395,47 @@ if(still){
   async function loadAll(){const q=[];for(const n of [8,4,2,1])for(let i=0;i<N;i++)if(i%n==0&&!(n<8&&i%(n*2)==0)){q.push(['a',i]);if(i>=cam0&&i<=cam1)q.push(['m',i])}q.push(['a',N-1]);await Promise.all([...Array(6)].map(async()=>{while(q.length)await load(...q.shift())}))}
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loadAll()}},{rootMargin:'70% 0px'}).observe(how);
   function show(k,i){for(let d=0;d<N;d++)for(const j of [i-d,i+d])if(pics[k][j]){if(shown[k]!==j){shown[k]=j;ctx[k].drawImage(pics[k][j],0,0,ctx[k].canvas.width,ctx[k].canvas.height)}return}}
-  const goal=()=>clamp((scrollY-how.offsetTop)/(how.offsetHeight-$('.how').offsetHeight))*(N-1);
-  function step(){
-    const to=goal(), r=how.getBoundingClientRect(), gap=to-now;
+  // where each step comes to rest, and the frame for any scroll position between two steps
+  const rest=[.9,1.9,2.92,3.92,4.9,5.7,7], stop=rest.map(frameAt), gap=()=>(how.offsetHeight-$('.how').offsetHeight)/6, at=i=>Math.round(how.offsetTop+i*gap());
+  const goal=()=>{const p=(scrollY-how.offsetTop)/gap();if(p<0)return how.offsetTop-scrollY<innerHeight*.35?stop[0]:0;const i=Math.min(5,Math.floor(p));return stop[i]+(stop[i+1]-stop[i])*Math.min(1,p-i)};
+  let before=0;
+  function step(t=performance.now()){
+    const k=clamp((t-before)/16.7,.3,3);before=t;const to=goal(), r=how.getBoundingClientRect(), far=to-now;
     // glide to the scroll position, but never faster than the eye can follow
-    now=now<0||r.bottom<0||r.top>innerHeight||Math.abs(gap)<.02?to:now+clamp(gap*.2,-1.6,1.6);
+    now=now<0||r.bottom<0||r.top>innerHeight||Math.abs(far)<.02?to:now+clamp(far*(1-.8**k),-1.3*k,1.3*k);
     const s=moment(now/(N-1)), f=Math.round(now);show('a',f);show('m',clamp(f,cam0,cam1));
     $('.how-mon').style.setProperty('--lit',(ease(s,3.55,3.8)-ease(s,6.02,6.18)).toFixed(3));
     $('.how-mon p').textContent=s<5?'Switches on at step 4':'Camera removed';
-    bars.forEach((b,i)=>b.style.setProperty('--f',clamp(s-i)));$('.bars').setAttribute('aria-valuenow',Math.min(7,Math.floor(s)+1));
+    bars.forEach((b,i)=>b.style.setProperty('--f',clamp((s-i)/(Math.min(rest[i],i+1)-i))));$('.bars').setAttribute('aria-valuenow',Math.min(7,Math.floor(s)+1));
     caps.forEach((c,i)=>c.style.opacity=(i?ease(s,i,i+.07):1)*(i<6?1-ease(s,i+.93,i+1):1));
     running=now!=to&&requestAnimationFrame(step);
   }
   function wake(force){if(!running&&(force===1||goal()!=now))running=requestAnimationFrame(step)}
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);step();
+  /* one scroll, one step. With a mouse or trackpad the page is held while the animation is on screen, and each scroll plays one step.
+     Before step 1 or after step 7 the page is let go. Phones use scroll snapping instead (.at). */
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches){for(let i=0;i<7;i++){const a=document.createElement('i');a.className='at';a.style.top=`calc(${i}*var(--gap))`;how.append(a)}document.documentElement.classList.add('snap')}
+  else{
+    const root=document.documentElement;let held=-1,busy=0,lastWheel=-1e9,lastKey=-1e9,seen=[],lastY=scrollY,tw=0,y0=0;
+    const glide=(y,ms,done)=>{cancelAnimationFrame(tw);const a=scrollY,t=performance.now();busy=1;const f=n=>{const p=clamp((n-t)/ms),e=p<.5?4*p*p*p:1-(2-2*p)**3/2;scrollTo({top:a+(y-a)*e,behavior:'instant'});if(p<1)tw=requestAnimationFrame(f);else{busy=0;done&&done()}};tw=requestAnimationFrame(f)};
+    const hold=i=>{held=i;root.classList.add('held');glide(at(i),Math.abs(at(i)-scrollY)<4?60:420)};
+    const free=()=>{held=-1;cancelAnimationFrame(tw);busy=0;root.classList.remove('held');lastY=scrollY};
+    const leave=y=>{held=9;glide(y,700,function off(){if(performance.now()-lastWheel<120)return setTimeout(off,60);free();lastWheel=-1e9})}; // wait until the same push of the wheel has died away
+    const move=d=>{if(busy||held==9)return;const i=held+d;if(i<0)leave(at(0)-innerHeight);else if(i>6)leave(how.offsetTop+how.offsetHeight-100);else{held=i;glide(at(i),850)}};
+    // a trackpad keeps sending movement after the fingers leave: only a pause, or a clearly stronger push, counts as a new scroll
+    const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const t=e.timeStamp,quiet=t-lastWheel>170,d=Math.abs(e.deltaY)*(e.deltaMode==1?33:1);lastWheel=t;if(quiet)seen=[];seen.push(d);if(seen.length>12)seen.shift();
+      if(held<0||e.target.closest('nav'))return;if(e.cancelable)e.preventDefault();
+      const fresh=quiet||seen.length>7&&d>24&&avg(seen.slice(-3))>avg(seen.slice(0,-3))*1.5||seen.length>7&&d>=50&&seen.every(x=>x==d);
+      if(fresh&&!busy){move(Math.sign(e.deltaY));seen=[d]}},{passive:false});
+    addEventListener('keydown',e=>{const k=e.key,on=e.target.closest('button,a,input,textarea,select,summary');if(/^(Arrow|Page| )/.test(k))lastKey=performance.now();if(held<0||e.ctrlKey||e.metaKey||e.altKey)return;
+      const d=k=='ArrowDown'||k=='PageDown'||k==' '&&!e.shiftKey&&!on?1:k=='ArrowUp'||k=='PageUp'||k==' '&&!on?-1:0;if(d){e.preventDefault();if(!e.repeat)move(d)}else if(k=='Home'||k=='End'){free();lastWheel=lastKey=-1e9}});
+    addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const d=y0-e.changedTouches[0].clientY;if(held>=0&&Math.abs(d)>30)move(Math.sign(d))},{passive:true});
+    addEventListener('scroll',()=>{const y=scrollY,was=lastY;lastY=y;if(held>=0||performance.now()-Math.max(lastWheel,lastKey)>300)return;
+      const a=at(0),b=at(6),m=innerHeight*.3;if(y>was&&was<a&&y>a-m||y<was&&was>b&&y<b+m)hold(y>was?0:6);else if(y>=a&&y<=b&&y!=was)hold(Math.round(clamp((y-a)/(b-a))*6))},{passive:true});
+    addEventListener('resize',()=>{if(held>=0&&held<9&&!busy)scrollTo({top:at(held),behavior:'instant'})});
+    addEventListener('click',e=>{if(e.target.closest('a[href],.skip')){lastWheel=lastKey=-1e9;if(held>=0)free()}},true);
+  }
   $('.skip').onclick=()=>{scrollTo({top:how.offsetTop+how.offsetHeight-110,behavior:'instant'});$('.trio a').focus({preventScroll:true})};
 }
 

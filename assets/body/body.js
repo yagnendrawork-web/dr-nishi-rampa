@@ -3,7 +3,7 @@
    Units: 1 is about 25 cm. x+ is the patient's left, y up, z towards the viewer. */
 (()=>{
 const root=document.querySelector('.body3d'), tabs=document.querySelector('.tabs'), groups=document.querySelector('.groups'), canvas=root.querySelector('canvas'), poster=root.querySelector('.poster'),
-  svg=root.querySelector('svg'), wire=svg.querySelector('.wire'), box=root.querySelector('.dots'), card=root.querySelector('.info'), hint=root.querySelector('.tip'), flag=root.querySelector('.flag'), pin=root.querySelector('.pin'), mini=pin.querySelector('canvas');
+  svg=root.querySelector('svg'), wire=svg.querySelector('.wire'), box=root.querySelector('.dots'), card=root.querySelector('.info'), hint=root.querySelector('.tip'), flag=root.querySelector('.flag'), pin=root.querySelector('.pin'), turner=root.querySelector('.turn'), mini=pin.querySelector('canvas');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, base=document.currentScript.src.replace(/[^/]*$/,'');
 const TAN=.2, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=v=>(v=clamp(v))*v*(3-2*v);
 
@@ -38,6 +38,13 @@ const I={x:0,y:1,z:2,d:3,yaw:4,pitch:5,sx:6,sy:7,shell:8,bulge:9,sore:10,glow:11
 // x, y, z are kept as (target - pivot) / distance: during a zoom the pivot then glides straight to its place on the screen
 const cur=new Float64Array(LEN), vel=new Float64Array(LEN), acc=new Float64Array(LEN), C=[...Array(6)].map(()=>new Float64Array(LEN));
 let t0=0,T=0,moving=false,W=1,H=1,open=null,site=null,seq=0,texts=null,gl=null,look={x:0,y:0},aim={x:0,y:0},spot=[0,0,0,1],here=[0,0,0,1],pivot=[0,0,0],finding=false,way=0,raf=0,timers=[];
+// turning by hand: spin is added to the camera's own angle, so it works in every view
+let spin=0,spinV=0,spinTo=null,spinAt=0,drag=null,dragged=false;
+function twirl(now){const dt=Math.min(40,now-spinAt);spinAt=now;let on=false;
+  if(spinTo!=null){spin+=(spinTo-spin)*(still?1:1-Math.exp(-dt/130));on=Math.abs(spinTo-spin)>.002;if(!on){spin=spinTo;spinTo=null}}
+  else if(!drag&&Math.abs(spinV)>6e-5&&!still){spin+=spinV*dt;spinV*=Math.exp(-dt/330);on=true}
+  root.classList.toggle('turned',Math.abs(Math.sin(spin/2))>.14);return on}
+function keep(){sample(performance.now());C[0][I.yaw]+=spin;cur[I.yaw]+=spin;spin=spinV=0;spinTo=null;root.classList.remove('turned')} // the next move starts from where the hand left it
 function sample(now){ // quintic: starts with the present speed, ends at rest
   const s=T?clamp((now-t0)/T):1;
   for(let i=0;i<LEN;i++){const a=C[0][i],b=C[1][i],c=C[2][i],d=C[3][i],e=C[4][i],f=C[5][i];
@@ -58,7 +65,7 @@ const small=()=>innerWidth<=760;
 function goal(k){
   const g=new Float64Array(LEN), set=(o)=>{for(const n in o)g[I[n]]=o[n]};
   for(let i=1;i<NP;i++)g[I.a+i]=i<10?1:0;
-  if(!k){set({y:small()?-.62:-.40,d:Math.log((small()?3.86:3.66)/TAN),yaw:-.158,pitch:.05,shell:1});return g}
+  if(!k){set({y:small()?-1.03:-.40,d:Math.log((small()?4.235:3.66)/TAN),yaw:-.158,pitch:.05,shell:1});return g}
   const s=SITE[k];let fw=W,fh=H,cx=W/2,cy=H/2;
   if(small()){fh=H-card.offsetHeight;cy=fh/2+4}else{const m=W-card.offsetLeft-card.offsetWidth;fw=card.offsetLeft-24-m*.6;cx=m*.6+fw/2}
   if(s.text){set({x:0,y:-.36,z:0,d:Math.log(H*3.55/(TAN*fh*.98)),yaw:-.158,pitch:.05,sx:cx/W*2-1,sy:1-cy/H*2,shell:1});return g}
@@ -98,7 +105,7 @@ function setGroup(g){if(g==group)return;group=g;groups.querySelectorAll('button'
 function select(k,dot,key){
   if(!texts){wanted=[k,dot,key];start();return}
   if(open==k&&(!dot||dot==site))return;
-  timers.forEach(clearTimeout);timers=[];
+  timers.forEach(clearTimeout);timers=[];keep();
   const swap=!!open,s=SITE[k];open=k;site=dot||DOTS.filter(d=>d.c==k).pop();byKey=key;if(key)from=document.activeElement;
   root.classList.remove('ready','spot');root.classList.add('open');setGroup(G[k]);mark();document.documentElement.classList.add('sheet');
   finding=!still&&!!gl&&!s.text;
@@ -120,7 +127,7 @@ function zoom(){ // into the close-up, while the card appears
   after(near+ms*.46,()=>{root.classList.add('ready');draw();if(byKey)card.querySelector('.x').focus({preventScroll:true})});
 }
 function close(){
-  if(!open)return;timers.forEach(clearTimeout);timers=[];open=site=null;finding=false;way=0;root.classList.remove('open','ready','spot');document.documentElement.classList.remove('sheet');mark();flyTo(goal(),1000);
+  if(!open)return;timers.forEach(clearTimeout);timers=[];keep();open=site=null;finding=false;way=0;root.classList.remove('open','ready','spot');document.documentElement.classList.remove('sheet');mark();flyTo(goal(),1000);
   if(from){from.focus({preventScroll:true});from=null}
 }
 function mark(){tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.c==open;b.setAttribute('aria-pressed',on);if(on){const d=b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2;tabs.scrollTo({left:d,behavior:still?'auto':'smooth'})}});DOTS.forEach(d=>{d.el.classList.toggle('sel',d==site);d.el.setAttribute('aria-pressed',d.c==open)})}
@@ -130,7 +137,7 @@ function toView(){if(innerHeight<=560&&innerWidth>760){root.scrollIntoView({beha
 let M=null, eye=[0,0,0];
 const HOME=goal();
 function camera(c=gl?cur:HOME,W=root.clientWidth,H=root.clientHeight){ // the still picture never moves, so its dots must not either
-  const live=c==cur, yaw=c[I.yaw]+(live?look.x*.16:0), pit=c[I.pitch]-(live?look.y*.06:0), d=Math.exp(c[I.d]), cp=Math.cos(pit), f=[-Math.sin(yaw)*cp,-Math.sin(pit),-Math.cos(yaw)*cp], r=[Math.cos(yaw),0,-Math.sin(yaw)], u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+  const live=c==cur, yaw=c[I.yaw]+(live?look.x*.16+spin:0), pit=c[I.pitch]-(live?look.y*.06:0), d=Math.exp(c[I.d]), cp=Math.cos(pit), f=[-Math.sin(yaw)*cp,-Math.sin(pit),-Math.cos(yaw)*cp], r=[Math.cos(yaw),0,-Math.sin(yaw)], u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
   eye=[0,1,2].map(i=>(live?pivot[i]+c[i]*d:c[i])-f[i]*d);const ex=-(r[0]*eye[0]+r[1]*eye[1]+r[2]*eye[2]), ey=-(u[0]*eye[0]+u[1]*eye[1]+u[2]*eye[2]), ez=-(f[0]*eye[0]+f[1]*eye[1]+f[2]*eye[2]);
   const ax=H/W/TAN, ay=1/TAN, n=Math.max(.05,d-1.6), far=d+2.2, A=(far+n)/(far-n), B=-2*far*n/(far-n), sx=c[I.sx], sy=c[I.sy];
   // rows: clip = [ax*r + sx*f, ay*u + sy*f, A*f, f]
@@ -139,7 +146,7 @@ function camera(c=gl?cur:HOME,W=root.clientWidth,H=root.clientHeight){ // the st
 }
 function project(p,W=root.clientWidth,H=root.clientHeight){const w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];return [(1+(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/w)*W/2,(1-(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/w)*H/2]}
 let cardBox=null,pinBox=null;
-function place(){const h=card.offsetHeight,t=card.offsetTop-(small()?0:h/2);cardBox={l:card.offsetLeft,t,r:card.offsetLeft+card.offsetWidth,b:t+h};
+function place(){if(!small()&&open){const m=W-card.offsetLeft-card.offsetWidth;root.style.setProperty('--cx',Math.round(m*.6+(card.offsetLeft-24-m*.6)/2)+'px')}const h=card.offsetHeight,t=card.offsetTop-(small()?0:h/2);cardBox={l:card.offsetLeft,t,r:card.offsetLeft+card.offsetWidth,b:t+h};
   pinBox=pin.offsetWidth?{r:pin.offsetLeft+pin.offsetWidth,t:pin.offsetTop,b:pin.offsetTop+pin.offsetHeight}:null} // on wide screens the card is centred on its top
 function overlay(){
   const px=H/2/TAN/Math.exp((gl?cur:HOME)[I.d]), spread=clamp(1.25-px/420);
@@ -220,7 +227,7 @@ async function setup(buf,mine){
 }
 function render(c=cur,w=canvas.width,h=canvas.height){
   const g=gl;g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.depthMask(true);g.colorMask(true,true,true,true);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
-  g.uniformMatrix4fv(U.M,false,M);g.uniform3fv(U.eye,eye);g.uniform4fv(U.spot,spot);g.uniform4fv(U.here,here);g.uniform1f(U.solid,ease(c[I.solid]/.6));g.uniform1f(U.mark,clamp(c[I.mark]));g.uniform1f(U.glow,c[I.glow]);g.uniform1f(U.back,c[I.back]);
+  g.uniformMatrix4fv(U.M,false,M);g.uniform3fv(U.eye,eye);g.uniform4fv(U.spot,spot);g.uniform4fv(U.here,here);g.uniform1f(U.solid,ease(c[I.solid]/.6));g.uniform1f(U.mark,clamp(c[I.mark]));g.uniform1f(U.glow,c[I.glow]);const bk=c[I.back];g.uniform1f(U.back,c==cur?bk+(1-2*bk)*(.5-.5*Math.cos(spin)):bk); // the light comes round with the viewer
   const put=(i,a)=>{const p=parts[i];g.bindVertexArray(p.va);g.uniform3fv(U.lo,p.lo);g.uniform3fv(U.sc,p.s);g.uniform1f(U.skin,i?0:1);g.uniform1f(U.bulge,i?0:c[I.bulge]);g.uniform1f(U.lump,i?0:c[I.lump]);g.uniform1f(U.sore,i==5?c[I.sore]:0);if(i)g.uniform3fv(U.col,COL[i]);g.uniform1f(U.pit,i==27?1:i?0:clamp(c[I.a+27])*bare);g.uniform1f(U.A,a);g.uniform1f(U.keep,i==15?.8:0);g.uniform1f(U.hi,i?clamp(c[I.h+i]):0);g.drawElements(g.TRIANGLES,p.t,g.UNSIGNED_SHORT,0)};
   const far=[];const bare=1-ease((c[I.solid]-.25)/.5);for(let i=1;i<NP;i++){const a=clamp(c[I.a+i])*(i<10?1:bare);if(a>.985)put(i,1);else if(a>.012)far.push([i,a,parts[i].c.reduce((s,v,j)=>s+(v-eye[j])**2,0)])}
   // see-through parts: nearest layer only, back to front, then the glass body
@@ -228,9 +235,9 @@ function render(c=cur,w=canvas.width,h=canvas.height){
   for(const [i,a] of far){if(i>9&&bare<1){g.depthMask(false);put(i,a);g.depthMask(true);continue} // still under solid skin: it must not cut a hole in it
     g.colorMask(false,false,false,false);put(i,a);g.colorMask(true,true,true,true);put(i,a)}
 }
-function frame(now){raf=0;sample(now);
+function frame(now){raf=0;sample(now);const tw=twirl(now);
   look.x+=(aim.x-look.x)*.09;look.y+=(aim.y-look.y)*.09;const drift=Math.hypot(aim.x-look.x,aim.y-look.y)>.002;
-  camera();overlay();if(gl&&!gl.isContextLost())render();if(moving||drift)wake()}
+  camera();overlay();if(gl&&!gl.isContextLost())render();if(moving||drift||tw)wake()}
 function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 function size(){W=root.clientWidth;H=root.clientHeight;const q=Math.min(devicePixelRatio||1,small()?2:1.75);canvas.width=Math.round(W*q);canvas.height=Math.round(H*q);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);place();flyTo(finding?locate(open):goal(open),0);sample(performance.now());locator();camera();overlay();wake()}
 
@@ -251,6 +258,14 @@ async function load(){
 }
 DOTS.forEach(d=>{const b=d.el=document.createElement('button');b.type='button';b.className='dot';b.setAttribute('aria-label',d.name);b.innerHTML='<i></i>';const s=document.createElement('span');s.textContent=d.name;b.append(s);box.append(b);
   if(d.fan){d.leg=document.createElementNS('http://www.w3.org/2000/svg','path');d.leg.setAttribute('class','leg');svg.prepend(d.leg)}});
+/* drag to turn the body all the way round; the arrows do the same a quarter at a time */
+root.addEventListener('pointerdown',e=>{dragged=false;if(e.button||!gl||finding||e.target.closest('.info,.turn'))return;drag={id:e.pointerId,x:e.clientX,x0:e.clientX,t:e.timeStamp,on:false};if(spinTo==null&&Math.abs(spinV)>.0004)drag.on=dragged=true;spinV=0});
+root.addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;if(!drag.on){if(Math.abs(e.clientX-drag.x0)<6)return;drag.on=dragged=true;drag.x=e.clientX;spinTo=null;root.setPointerCapture(drag.id);root.classList.add('turning')}
+  const d=-(e.clientX-drag.x)*2*Math.PI/clamp(W*.9,330,640),dt=Math.max(1,e.timeStamp-drag.t);spin+=d;spinV=spinV*.5+d/dt*.5;drag.x=e.clientX;drag.t=e.timeStamp;wake()});
+const drop=e=>{if(!drag||e.pointerId!=drag.id)return;if(e.type=='pointercancel'||e.timeStamp-drag.t>90)spinV=0;spinV=clamp(spinV,-.012,.012);drag=null;root.classList.remove('turning');wake()};
+root.addEventListener('pointerup',drop);root.addEventListener('pointercancel',drop);
+root.addEventListener('click',e=>{if(dragged&&e.detail){dragged=false;e.stopPropagation();e.preventDefault()}},true);
+turner.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();spinV=0;spinTo=(spinTo??spin)+b.dataset.t*Math.PI/(open?4:2);wake()});
 root.addEventListener('click',e=>{if(e.target.closest('.info')){if(e.target.closest('.x'))close();return}
   if(!e.detail){const d=DOTS.find(d=>d.el==e.target.closest('.dot'));if(d)select(d.c,d,true);return} // keyboard
   if(open&&!root.classList.contains('ready')){if(finding&&performance.now()-since>350)zoom();return} // a tap on the way skips to the close-up
@@ -260,7 +275,7 @@ groups.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;select(b.dataset.c,null,!e.detail);toView()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&open)close()});
 document.querySelectorAll('.more[href^="#c-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toView();select(a.hash.slice(3),null,!e.detail)}));
-if(!still&&matchMedia('(hover:hover)').matches){root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();aim={x:(e.clientX-r.left)/W*2-1,y:(e.clientY-r.top)/H*2-1};if(open)aim={x:aim.x*.45,y:aim.y*.45};wake()});root.addEventListener('pointerleave',()=>{aim={x:0,y:0};wake()})}
+if(!still&&matchMedia('(hover:hover)').matches){root.addEventListener('pointermove',e=>{if(drag)return;const r=root.getBoundingClientRect();aim={x:(e.clientX-r.left)/W*2-1,y:(e.clientY-r.top)/H*2-1};if(open)aim={x:aim.x*.45,y:aim.y*.45};wake()});root.addEventListener('pointerleave',()=>{aim={x:0,y:0};wake()})}
 new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))start()},{rootMargin:'120% 0px'}).observe(root);
 new IntersectionObserver(e=>document.documentElement.classList.toggle('sheet',!!open&&e.at(-1).intersectionRatio>.25),{threshold:[0,.25,.5]}).observe(root);
 setGroup('lap');
