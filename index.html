@@ -424,7 +424,7 @@ if(still){
     const move=d=>{if(busy||held==9)return;const i=held+d;if(i<0)leave(at(0)-innerHeight);else if(i>6)leave(how.offsetTop+how.offsetHeight-100);else{held=i;glide(at(i),850)}};
     // a trackpad keeps sending movement after the fingers leave: only a pause, or a clearly stronger push, counts as a new scroll
     const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-    addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const t=e.timeStamp,quiet=t-lastWheel>170,d=Math.abs(e.deltaY)*(e.deltaMode==1?33:1);lastWheel=t;if(quiet)seen=[];seen.push(d);if(seen.length>12)seen.shift();
+    addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const t=e.timeStamp,d=Math.abs(e.deltaY)*(e.deltaMode==1?33:1),was=seen.at(-1)||0,quiet=t-lastWheel>450||t-lastWheel>170&&(d>was*1.3||d>=50&&d==was);lastWheel=t;if(quiet)seen=[];seen.push(d);if(seen.length>12)seen.shift();
       if(held<0||e.target.closest('nav'))return;if(e.cancelable)e.preventDefault();
       const fresh=quiet||seen.length>7&&d>24&&avg(seen.slice(-3))>avg(seen.slice(0,-3))*1.5||seen.length>7&&d>=50&&seen.every(x=>x==d);
       if(fresh&&!busy){move(Math.sign(e.deltaY));seen=[d]}},{passive:false});
